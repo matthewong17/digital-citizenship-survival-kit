@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Reflection Hub • Digital Citizenship Survival Kit</title>
+  <meta name="description" content="Reflection Hub: view, edit, and export reflections across all modules. Includes download/export tools and progress tracking." />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <style>
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 16px;margin-top:14px}
+    .crumb{color:var(--muted);font-weight:800}
+
+    .layout{display:grid;grid-template-columns:1.05fr .95fr;gap:12px;margin-top:12px;align-items:start}
+    @media (max-width: 980px){.layout{grid-template-columns:1fr}}
+
+    .panel{padding:16px}
+    .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+    .pill{font-weight:950;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.12);padding:8px 10px;border-radius:999px}
+
+    .callout{border-radius:var(--radius2);border:1px solid rgba(255,204,102,.40);background:rgba(255,204,102,.10);padding:14px;margin-top:12px}
+    .callout strong{display:block;margin-bottom:6px}
+    .mini{color:var(--muted);font-weight:800;margin-top:6px;font-size:.95rem}
+    .cool{border-color:rgba(0,210,255,.35);background:rgba(0,210,255,.10)}
+    .purple{border-color:rgba(124,92,255,.35);background:rgba(124,92,255,.10)}
+    .danger{border-color:rgba(255,77,109,.35);background:rgba(255,77,109,.10)}
+
+    .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+    @media (max-width: 900px){.grid2{grid-template-columns:1fr}}
+
+    .r-card{border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.10);border-radius:var(--radius2);overflow:hidden}
+    .r-head{padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.12);display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    .r-title{font-weight:950}
+    .r-meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.12);font-weight:900;font-size:.86rem}
+    .dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.25);box-shadow:0 0 0 6px rgba(255,255,255,.06)}
+    .badge.done .dot{background:rgba(53,226,154,.95);box-shadow:0 0 0 6px rgba(53,226,154,.12)}
+    .badge.missing .dot{background:rgba(255,204,102,.95);box-shadow:0 0 0 6px rgba(255,204,102,.12)}
+
+    .r-body{padding:14px}
+    .r-body textarea{
+      width:100%;
+      min-height:140px;
+      resize:vertical;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.18);
+      background:rgba(0,0,0,.18);
+      color:var(--text);
+      padding:12px;
+      font:inherit;
+      line-height:1.5;
+      outline:none;
+    }
+    .r-body textarea:focus{border-color:rgba(0,210,255,.55);box-shadow:0 0 0 4px rgba(0,210,255,.12)}
+    .r-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+    .hint{color:var(--muted);font-weight:800;margin-top:8px}
+
+    .side-card{padding:16px}
+    .bar{height:10px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden;border:1px solid rgba(255,255,255,.12)}
+    .bar>div{height:100%;width:0%;background:linear-gradient(135deg,rgba(124,92,255,.95),rgba(0,210,255,.92));border-radius:999px;transition:width .25s ease}
+    .row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px}
+    .kbd{font-weight:950;padding:2px 8px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.12);display:inline-block}
+    .search{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;align-items:center}
+    .search input{
+      flex:1;min-width:220px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.18);
+      background:rgba(0,0,0,.18);
+      color:var(--text);
+      padding:10px 12px;
+      font:inherit;
+      outline:none;
+    }
+    .search input:focus{border-color:rgba(0,210,255,.55);box-shadow:0 0 0 4px rgba(0,210,255,.12)}
+  </style>
+</head>
+
+<body>
+  <div class="bg">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+    <div class="grid"></div>
+  </div>
+
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">DCSK</div>
+      <div class="brand-text">
+        <h1>Reflection Hub</h1>
+        <p class="subtitle">Review • Edit • Export reflections across modules</p>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <a class="btn btn-ghost" href="index.html">Home</a>
+      <a class="btn btn-ghost" href="overview.html">Overview</a>
+      <button class="btn btn-danger" id="btnResetAll" type="button">Reset Progress</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="nav card">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <span class="crumb">Tools</span>
+        <span class="crumb">›</span>
+        <span class="crumb"><strong>Reflection Hub</strong></span>
+      </div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="btn btn-ghost" href="cyberbullying.html">Cyberbullying</a>
+        <a class="btn btn-ghost" href="scams.html">Scams</a>
+        <a class="btn btn-ghost" href="misinformation.html">Misinformation</a>
+        <a class="btn btn-ghost" href="netiquette.html">Netiquette</a>
+        <a class="btn btn-ghost" href="responsible-ai.html">Responsible AI</a>
+        <a class="btn btn-ghost" href="privacy.html">Privacy</a>
+        <a class="btn btn-ghost" href="reporting.html">Reporting</a>
+      </div>
+    </section>
+
+    <section class="layout">
+      <article class="panel card">
+        <h2>All Reflections (Editable)</h2>
+        <p class="muted">
+          This hub reads reflections saved on <strong>this device</strong>. Edit and click <strong>Save</strong> to update each module’s reflection.
+          Use placeholders (e.g., <span class="kbd">[Name]</span>) instead of real private information.
+        </p>
+
+        <div class="search">
+          <input id="searchBox" type="text" placeholder="Search reflections by module name or keywords..." aria-label="Search reflections" />
+          <span class="pill" id="searchCount">0 shown</span>
+        </div>
+
+        <div class="toolbar">
+          <button class="btn btn-primary" id="btnDownloadAllTxt" type="button">Download All Reflections (.txt)</button>
+          <button class="btn btn-ghost" id="btnExportJson" type="button">Export as JSON</button>
+          <button class="btn btn-ghost" id="btnDownloadCsv" type="button">Download Summary (.csv)</button>
+          <button class="btn btn-danger" id="btnClearOnlyReflections" type="button">Clear All Reflection Texts</button>
+        </div>
+
+        <div class="callout purple">
+          <strong>Tip for teachers:</strong>
+          Download the <em>summary CSV</em> to quickly check which students completed reflections (on that device).
+          <div class="mini">This does not include personal identifiers unless students type them in.</div>
+        </div>
+
+        <div class="grid2" id="reflectionGrid" aria-live="polite"></div>
+
+        <div class="callout cool" style="margin-top:14px;">
+          <strong>Privacy reminder:</strong>
+          Reflections are stored in your browser’s local storage. If you share a device, use <em>Reset Progress</em> or clear reflections after use.
+        </div>
+      </article>
+
+      <aside class="panel card side-card">
+        <h2>Reflection Progress</h2>
+        <p class="muted">Tracks how many module reflections you have saved (on this device).</p>
+
+        <div class="callout">
+          <strong>Status</strong>
+          <div class="row">
+            <div class="crumb">Reflections saved</div>
+            <div class="pill" id="refCount">0/0</div>
+          </div>
+          <div class="bar" aria-hidden="true"><div id="refBar"></div></div>
+          <div class="row">
+            <div class="crumb">Overall</div>
+            <div class="pill" id="refPct">0%</div>
+          </div>
+        </div>
+
+        <h2 style="margin-top:14px;">Good Reflection Checklist</h2>
+        <div class="callout cool">
+          <strong>Include:</strong>
+          <ul style="margin:8px 0 0 0;padding-left:18px;">
+            <li>What happened / what you learned</li>
+            <li>What you would do next time</li>
+            <li>1–2 practical safety rules</li>
+          </ul>
+          <div class="mini">Aim for 6–10 sentences (or teacher requirement).</div>
+        </div>
+
+        <h2 style="margin-top:14px;">Export Notes</h2>
+        <div class="callout danger">
+          <strong>Before exporting:</strong>
+          <div class="mini">
+            Do not include real passwords, addresses, phone numbers, or private medical details. Use placeholders.
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <footer class="footer card">
+      <div class="footer-left">
+        <h3>Prepared By</h3>
+        <p>ONG U KWAN MATTHEW (Student ID: 202509010048) and Joseph Tseu Ket Hiung (Student ID: 202507010056)</p>
+        <p class="muted">
+          Under the guidance of DR. SYAZA HAZIRAH BINTI MOHD HASHIM<br />
+          Master in Education (January 2026) • MOED7053 - Educational in Leadership in Technology
+        </p>
+      </div>
+      <div class="footer-right">
+        <a class="btn btn-primary" href="index.html#modules">Back to Modules</a>
+      </div>
+    </footer>
+  </main>
+
+  <script src="assets/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const $ = (sel) => document.querySelector(sel);
+
+      const MODULES = [
+        { id: "cyberbullying",  name: "Cyberbullying",      href: "cyberbullying.html" },
+        { id: "scams",         name: "Scams",              href: "scams.html" },
+        { id: "misinformation",name: "Misinformation",     href: "misinformation.html" },
+        { id: "netiquette",    name: "Netiquette",         href: "netiquette.html" },
+        { id: "responsibleAI", name: "Responsible AI",     href: "responsible-ai.html" },
+        { id: "privacy",       name: "Privacy & Footprint",href: "privacy.html" },
+        { id: "reporting",     name: "Reporting Checklist",href: "reporting.html" }
+      ];
+
+      const escapeText = (s) => (s || "").replace(/[&<>"']/g, (c) => ({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+      }[c]));
+
+      function getProgress() {
+        return DCSK.loadProgress();
+      }
+
+      function getModuleProgress(mid) {
+        const p = getProgress();
+        return p.modules?.[mid] || {};
+      }
+
+      function isReflectionDone(mid) {
+        const m = getModuleProgress(mid);
+        return m.reflection === true || (typeof m.reflectionText === "string" && m.reflectionText.trim().length > 0);
+      }
+
+      function getReflectionText(mid) {
+        const m = getModuleProgress(mid);
+        return (typeof m.reflectionText === "string") ? m.reflectionText : "";
+      }
+
+      function getSavedAt(mid) {
+        const m = getModuleProgress(mid);
+        return m.reflectionSavedAt ? new Date(m.reflectionSavedAt) : null;
+      }
+
+      function updateSidebarProgress() {
+        const total = MODULES.length;
+        const done = MODULES.reduce((acc, mod) => acc + (isReflectionDone(mod.id) ? 1 : 0), 0);
+        const pct = total ? Math.round((done / total) * 100) : 0;
+
+        $("#refCount").textContent = `${done}/${total}`;
+        $("#refPct").textContent = `${pct}%`;
+        $("#refBar").style.width = pct + "%";
+      }
+
+      function downloadTextFile(filename, text) {
+        const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      function downloadCsvFile(filename, csv) {
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      function fileStamp() {
+        const dt = new Date();
+        const y = dt.getFullYear();
+        const m = String(dt.getMonth() + 1).padStart(2, "0");
+        const d = String(dt.getDate()).padStart(2, "0");
+        const hh = String(dt.getHours()).padStart(2, "0");
+        const mm = String(dt.getMinutes()).padStart(2, "0");
+        return `${y}${m}${d}_${hh}${mm}`;
+      }
+
+      function renderGrid(filterText = "") {
+        const grid = document.getElementById("reflectionGrid");
+        grid.innerHTML = "";
+
+        const q = (filterText || "").trim().toLowerCase();
+
+        const filtered = MODULES.filter(mod => {
+          if (!q) return true;
+          const text = (getReflectionText(mod.id) || "").toLowerCase();
+          return mod.name.toLowerCase().includes(q) || text.includes(q);
+        });
+
+        $("#searchCount").textContent = `${filtered.length} shown`;
+
+        filtered.forEach(mod => {
+          const done = isReflectionDone(mod.id);
+          const savedAt = getSavedAt(mod.id);
+          const savedAtLabel = savedAt ? savedAt.toLocaleString() : "Not saved yet";
+
+          const card = document.createElement("section");
+          card.className = "r-card";
+          card.innerHTML = `
+            <div class="r-head">
+              <div>
+                <div class="r-title">${escapeText(mod.name)}</div>
+                <div class="mini">Link: <a href="${escapeText(mod.href)}">${escapeText(mod.href)}</a></div>
+              </div>
+              <div class="r-meta">
+                <span class="badge ${done ? "done" : "missing"}" title="${done ? "Reflection saved" : "No reflection saved"}">
+                  <span class="dot" aria-hidden="true"></span>
+                  ${done ? "Saved" : "Missing"}
+                </span>
+                <span class="pill" style="font-size:.9rem;">${escapeText(savedAtLabel)}</span>
+              </div>
+            </div>
+
+            <div class="r-body">
+              <textarea id="ta_${escapeText(mod.id)}" placeholder="Write or paste reflection for ${escapeText(mod.name)}..."></textarea>
+
+              <div class="r-actions">
+                <button class="btn btn-primary" type="button" data-action="save" data-mid="${escapeText(mod.id)}">Save</button>
+                <button class="btn btn-ghost" type="button" data-action="download" data-mid="${escapeText(mod.id)}">Download (.txt)</button>
+                <button class="btn btn-ghost" type="button" data-action="go" data-href="${escapeText(mod.href)}">Open Module</button>
+                <button class="btn btn-danger" type="button" data-action="clear" data-mid="${escapeText(mod.id)}">Clear</button>
+              </div>
+
+              <div class="hint" id="hint_${escapeText(mod.id)}">Last saved: ${escapeText(savedAtLabel)}</div>
+            </div>
+          `;
+
+          grid.appendChild(card);
+
+          // Hydrate textarea
+          const ta = card.querySelector(`#ta_${CSS.escape(mod.id)}`);
+          if (ta) ta.value = getReflectionText(mod.id);
+        });
+
+        updateSidebarProgress();
+      }
+
+      // ---------- Bulk actions ----------
+      document.getElementById("btnDownloadAllTxt")?.addEventListener("click", () => {
+        const p = getProgress();
+
+        const sections = MODULES.map(mod => {
+          const m = p.modules?.[mod.id] || {};
+          const txt = (typeof m.reflectionText === "string") ? m.reflectionText.trim() : "";
+          const savedAt = m.reflectionSavedAt ? new Date(m.reflectionSavedAt).toLocaleString() : "—";
+          const quiz = (typeof m.quizScore === "number" && typeof m.quizOutOf === "number") ? `${m.quizScore}/${m.quizOutOf}` : "—";
+
+          return [
+            "============================================================",
+            `Module: ${mod.name}`,
+            `Page: ${mod.href}`,
+            `Saved at: ${savedAt}`,
+            `Quiz (if completed): ${quiz}`,
+            "------------------------------------------------------------",
+            txt || "(No reflection text saved)",
+            ""
+          ].join("\n");
+        });
+
+        const out = [
+          "Digital Citizenship Survival Kit — Reflection Pack",
+          `Exported: ${new Date().toLocaleString()}`,
+          "",
+          ...sections
+        ].join("\n");
+
+        downloadTextFile(`DCSK_Reflections_All_${fileStamp()}.txt`, out);
+      });
+
+      document.getElementById("btnExportJson")?.addEventListener("click", () => {
+        const p = getProgress();
+        const exportObj = {
+          exportedAt: new Date().toISOString(),
+          reflections: MODULES.map(mod => {
+            const m = p.modules?.[mod.id] || {};
+            return {
+              moduleId: mod.id,
+              moduleName: mod.name,
+              page: mod.href,
+              reflectionDone: m.reflection === true,
+              reflectionSavedAt: m.reflectionSavedAt || null,
+              reflectionText: (typeof m.reflectionText === "string") ? m.reflectionText : "",
+              quizScore: (typeof m.quizScore === "number") ? m.quizScore : null,
+              quizOutOf: (typeof m.quizOutOf === "number") ? m.quizOutOf : null
+            };
+          })
+        };
+
+        downloadTextFile(`DCSK_Reflections_${fileStamp()}.json`, JSON.stringify(exportObj, null, 2));
+      });
+
+      document.getElementById("btnDownloadCsv")?.addEventListener("click", () => {
+        const p = getProgress();
+
+        const rows = [
+          ["moduleId","moduleName","page","reflectionDone","reflectionSavedAt","textLength","quizScore","quizOutOf"]
+        ];
+
+        MODULES.forEach(mod => {
+          const m = p.modules?.[mod.id] || {};
+          const txt = (typeof m.reflectionText === "string") ? m.reflectionText : "";
+          rows.push([
+            mod.id,
+            mod.name,
+            mod.href,
+            m.reflection === true ? "true" : "false",
+            m.reflectionSavedAt ? new Date(m.reflectionSavedAt).toISOString() : "",
+            String(txt.trim().length),
+            (typeof m.quizScore === "number") ? String(m.quizScore) : "",
+            (typeof m.quizOutOf === "number") ? String(m.quizOutOf) : ""
+          ]);
+        });
+
+        const csv = rows.map(r => r.map(v => {
+          const s = String(v ?? "");
+          // CSV escape
+          if (/[,"\n]/.test(s)) return `"${s.replace(/"/g, '""')}"`;
+          return s;
+        }).join(",")).join("\n");
+
+        downloadCsvFile(`DCSK_Reflection_Summary_${fileStamp()}.csv`, csv);
+      });
+
+      document.getElementById("btnClearOnlyReflections")?.addEventListener("click", () => {
+        const ok = confirm("Clear ALL reflection texts across modules on this device? (Quiz scores and other progress remain.)");
+        if (!ok) return;
+
+        const p = getProgress();
+        p.modules = p.modules || {};
+
+        MODULES.forEach(mod => {
+          p.modules[mod.id] = p.modules[mod.id] || {};
+          p.modules[mod.id].reflectionText = "";
+          p.modules[mod.id].reflection = false;
+          p.modules[mod.id].reflectionSavedAt = null;
+        });
+
+        DCSK.saveProgress(p);
+        renderGrid(document.getElementById("searchBox").value || "");
+        alert("All reflection texts cleared.");
+      });
+
+      // ---------- Card actions (event delegation) ----------
+      document.getElementById("reflectionGrid")?.addEventListener("click", (e) => {
+        const btn = e.target.closest("button");
+        if (!btn) return;
+
+        const action = btn.getAttribute("data-action");
+        const mid = btn.getAttribute("data-mid");
+        const href = btn.getAttribute("data-href");
+
+        if (action === "go" && href) {
+          window.location.href = href;
+          return;
+        }
+
+        if (!mid) return;
+
+        const ta = document.getElementById(`ta_${mid}`);
+        const hint = document.getElementById(`hint_${mid}`);
+        const mod = MODULES.find(x => x.id === mid);
+
+        if (action === "save") {
+          const text = ta ? ta.value : "";
+          DCSK.setReflection(mid, text);
+
+          const t = getModuleProgress(mid).reflectionSavedAt;
+          const label = t ? new Date(t).toLocaleString() : new Date().toLocaleString();
+          if (hint) hint.textContent = `Last saved: ${label}`;
+
+          renderGrid(document.getElementById("searchBox").value || "");
+          DCSK.fireConfettiOnce(700);
+          return;
+        }
+
+        if (action === "download") {
+          const p = getProgress();
+          const m = p.modules?.[mid] || {};
+          const txt = (ta ? ta.value : (m.reflectionText || "")).trim();
+
+          const out = [
+            "Digital Citizenship Survival Kit — Reflection",
+            `Module: ${mod ? mod.name : mid}`,
+            `Page: ${mod ? mod.href : ""}`,
+            `Exported: ${new Date().toLocaleString()}`,
+            "",
+            txt || "(No reflection text)",
+            ""
+          ].join("\n");
+
+          downloadTextFile(`DCSK_Reflection_${mid}_${fileStamp()}.txt`, out);
+          return;
+        }
+
+        if (action === "clear") {
+          const ok = confirm("Clear this reflection text?");
+          if (!ok) return;
+          if (ta) ta.value = "";
+          DCSK.setReflection(mid, "");
+          const t = getModuleProgress(mid).reflectionSavedAt;
+          if (hint) hint.textContent = `Last saved: ${t ? new Date(t).toLocaleString() : "—"}`;
+          renderGrid(document.getElementById("searchBox").value || "");
+          return;
+        }
+      });
+
+      // ---------- Search ----------
+      document.getElementById("searchBox")?.addEventListener("input", (e) => {
+        renderGrid(e.target.value || "");
+      });
+
+      // ---------- Reset all progress ----------
+      document.getElementById("btnResetAll")?.addEventListener("click", () => {
+        const ok = confirm("Reset ALL module progress, quiz scores, and reflections on this device?");
+        if (!ok) return;
+        DCSK.resetProgress();
+        alert("Progress reset.");
+        window.location.reload();
+      });
+
+      // ---------- Init ----------
+      renderGrid("");
+      updateSidebarProgress();
+    });
+  </script>
+</body>
+</html>

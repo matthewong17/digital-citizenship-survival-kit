@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Teacher Notes • Digital Citizenship Survival Kit</title>
+  <meta name="description" content="Teacher facilitation notes for the Digital Citizenship Survival Kit: objectives, pacing, assessment, safeguarding, differentiation, and implementation guide." />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <style>
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 16px;margin-top:14px}
+    .crumb{color:var(--muted);font-weight:800}
+    .layout{display:grid;grid-template-columns:1.1fr .9fr;gap:12px;margin-top:12px;align-items:start}
+    @media (max-width: 980px){.layout{grid-template-columns:1fr}}
+
+    .panel{padding:16px}
+    .callout{border-radius:var(--radius2);border:1px solid rgba(255,204,102,.40);background:rgba(255,204,102,.10);padding:14px;margin-top:12px}
+    .callout strong{display:block;margin-bottom:6px}
+    .mini{color:var(--muted);font-weight:800;margin-top:6px;font-size:.95rem}
+    .cool{border-color:rgba(0,210,255,.35);background:rgba(0,210,255,.10)}
+    .purple{border-color:rgba(124,92,255,.35);background:rgba(124,92,255,.10)}
+    .danger{border-color:rgba(255,77,109,.35);background:rgba(255,77,109,.10)}
+
+    .toc{margin:10px 0 0 0;padding-left:18px}
+    .toc li{margin:8px 0}
+    .toc a{font-weight:900}
+
+    .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+    @media (max-width: 900px){.grid2{grid-template-columns:1fr}}
+
+    .cardish{border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.10);border-radius:var(--radius2);padding:14px}
+    .cardish h3{margin:0 0 6px 0}
+    .muted{color:var(--muted);font-weight:800}
+
+    .pill{font-weight:950;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.12);padding:8px 10px;border-radius:999px;display:inline-flex;align-items:center;gap:8px}
+    .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+
+    .table-wrap{overflow:auto;border-radius:var(--radius2);border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.10);margin-top:12px}
+    table{width:100%;border-collapse:separate;border-spacing:0;min-width:760px}
+    th,td{padding:12px;border-bottom:1px solid rgba(255,255,255,.12);vertical-align:top}
+    th{position:sticky;top:0;background:rgba(0,0,0,.28);backdrop-filter: blur(8px);text-align:left;font-weight:950}
+    tr:last-child td{border-bottom:none}
+
+    .kbd{font-weight:950;padding:2px 8px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.12);display:inline-block}
+    .tag{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.12);font-weight:900;font-size:.86rem}
+
+    details{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);border-radius:var(--radius2);padding:12px;margin-top:10px}
+    details summary{cursor:pointer;font-weight:950}
+    details .mini{margin-top:8px}
+
+    textarea{
+      width:100%;
+      min-height:180px;
+      resize:vertical;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.18);
+      background:rgba(0,0,0,.18);
+      color:var(--text);
+      padding:12px;
+      font:inherit;
+      line-height:1.5;
+      outline:none;
+      margin-top:10px;
+    }
+    textarea:focus{border-color:rgba(0,210,255,.55);box-shadow:0 0 0 4px rgba(0,210,255,.12)}
+
+    .side-card{padding:16px}
+    .side-list{margin:0;padding-left:18px}
+    .side-list li{margin:10px 0}
+    .bar{height:10px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden;border:1px solid rgba(255,255,255,.12)}
+    .bar>div{height:100%;width:0%;background:linear-gradient(135deg,rgba(124,92,255,.95),rgba(0,210,255,.92));border-radius:999px;transition:width .25s ease}
+    .row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px}
+  </style>
+</head>
+
+<body>
+  <div class="bg">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+    <div class="grid"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">DCSK</div>
+      <div class="brand-text">
+        <h1>Teacher Notes</h1>
+        <p class="subtitle">Facilitation guide • Pacing • Assessment • Safeguarding</p>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <a class="btn btn-ghost" href="index.html">Home</a>
+      <a class="btn btn-ghost" href="overview.html">Overview</a>
+      <button class="btn btn-danger" id="btnReset" type="button">Reset Progress</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="nav card">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <span class="crumb">Teacher</span>
+        <span class="crumb">›</span>
+        <span class="crumb"><strong>Teacher Notes</strong></span>
+        <span class="pill" id="deviceNote" title="Local-only">Local progress only</span>
+      </div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="btn btn-ghost" href="reflection-hub.html">Reflection Hub</a>
+        <a class="btn btn-ghost" href="reporting.html">Reporting Checklist</a>
+        <a class="btn btn-ghost" href="responsible-ai.html">Responsible AI</a>
+        <a class="btn btn-ghost" href="netiquette.html">Netiquette</a>
+      </div>
+    </section>
+
+    <section class="layout">
+      <article class="panel card">
+        <h2>How to use this guide</h2>
+        <p class="muted">
+          These notes help you run the <strong>Digital Citizenship Survival Kit</strong> website as a short unit, advisory series,
+          or integrated set of lessons. The module pages include interactive scenarios, quizzes with feedback, reflections, and local progress tracking.
+        </p>
+
+        <div class="callout cool">
+          <strong>Recommended approach:</strong>
+          <ol style="margin:8px 0 0 0;padding-left:18px;">
+            <li><strong>Teach the skill</strong> (5–10 min teacher input).</li>
+            <li><strong>Let students practise</strong> using the scenario lab + quiz (10–20 min).</li>
+            <li><strong>Close with reflection</strong> (5–10 min) and optional evidence download.</li>
+          </ol>
+          <div class="mini">The built-in progress tracker is <strong>device-only</strong> (no login). For graded evidence, use downloads or LMS submission.</div>
+        </div>
+
+        <h2 id="toc" style="margin-top:14px;">Contents</h2>
+        <ul class="toc">
+          <li><a href="#objectives">Learning objectives</a></li>
+          <li><a href="#pacing">Suggested pacing</a></li>
+          <li><a href="#assessment">Assessment ideas</a></li>
+          <li><a href="#safeguarding">Safeguarding & sensitive disclosures</a></li>
+          <li><a href="#differentiation">Differentiation & EAL support</a></li>
+          <li><a href="#implementation">Implementation checklist</a></li>
+          <li><a href="#export">Export / print pack</a></li>
+        </ul>
+
+        <h2 id="objectives" style="margin-top:14px;">Learning objectives</h2>
+        <div class="grid2">
+          <div class="cardish">
+            <h3>Knowledge</h3>
+            <ul style="margin:8px 0 0 0;padding-left:18px;">
+              <li>Identify common online risks: bullying, scams, misinformation, privacy risks, and AI misuse.</li>
+              <li>Explain why verification, privacy, and integrity matter.</li>
+              <li>Describe appropriate reporting pathways (platform + school + family/guardians).</li>
+            </ul>
+          </div>
+          <div class="cardish">
+            <h3>Skills</h3>
+            <ul style="margin:8px 0 0 0;padding-left:18px;">
+              <li>Apply decision-making in realistic scenarios (bystander actions, safe responses, verification steps).</li>
+              <li>Write a clear, factual report with evidence and timeline.</li>
+              <li>Use a respectful communication style (netiquette) in online teamwork.</li>
+            </ul>
+          </div>
+          <div class="cardish">
+            <h3>Values / dispositions</h3>
+            <ul style="margin:8px 0 0 0;padding-left:18px;">
+              <li>Empathy and responsible participation online.</li>
+              <li>Willingness to report harm and seek help.</li>
+              <li>Integrity (no hidden AI use, no plagiarism, no “amplifying harm”).</li>
+            </ul>
+          </div>
+          <div class="cardish">
+            <h3>Evidence of learning</h3>
+            <ul style="margin:8px 0 0 0;padding-left:18px;">
+              <li>Quiz completion and score (saved locally).</li>
+              <li>Reflection entry (downloadable).</li>
+              <li>Optional: incident notes template (Reporting Checklist page).</li>
+            </ul>
+          </div>
+        </div>
+
+        <h2 id="pacing" style="margin-top:14px;">Suggested pacing</h2>
+        <div class="table-wrap" role="region" aria-label="Pacing table">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:160px;">Format</th>
+                <th>Plan</th>
+                <th style="width:220px;">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="tag">Single lesson</span></td>
+                <td>
+                  Choose <strong>1 core module</strong> + <strong>Reporting Checklist</strong>.<br />
+                  Example: Netiquette → short quiz → Reporting checklist + incident notes reflection.
+                </td>
+                <td class="muted">
+                  Best for advisory / homeroom. Keep reflections short (6–10 sentences).
+                </td>
+              </tr>
+              <tr>
+                <td><span class="tag">Mini-unit</span></td>
+                <td>
+                  3 lessons: (1) Cyberbullying + Netiquette, (2) Scams + Misinformation, (3) Responsible AI + Reporting.
+                </td>
+                <td class="muted">
+                  Students export reflections after each lesson to LMS (or use Reflection Hub at the end).
+                </td>
+              </tr>
+              <tr>
+                <td><span class="tag">Full kit</span></td>
+                <td>
+                  6–8 lessons: one module per lesson + dedicated reflection/export day using <strong>Reflection Hub</strong>.
+                </td>
+                <td class="muted">
+                  Recommended for international secondary with mixed digital experience.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="assessment" style="margin-top:14px;">Assessment ideas</h2>
+        <details>
+          <summary>Formative checks (low stakes)</summary>
+          <div class="mini">
+            <ul style="margin:8px 0 0 0;padding-left:18px;">
+              <li>Scenario choices + discussion: “What makes this option safer?”</li>
+              <li>Exit ticket: 1 rule they will follow next time (privacy / verification / reporting).</li>
+              <li>Quick peer feedback using a respectful sentence starter: “I noticed…, I wonder…, Have you considered…?”</li>
+            </ul>
+          </div>
+        </details>
+
+        <details>
+          <summary>Performance task (graded)</summary>
+          <div class="mini">
+            Ask students to produce a <strong>reporting write-up</strong> using placeholders:
+            <ul style="margin:8px 0 0 0;padding-left:18px;">
+              <li>What happened, when, where, who, evidence saved, what they tried, and what help they need.</li>
+              <li>Marking: clarity, safety choices, privacy protection, and respectful tone.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details>
+          <summary>Academic integrity / AI disclosure option</summary>
+          <div class="mini">
+            If your school allows AI support, require a short disclosure line in reflections (example):
+            <div class="callout purple" style="margin-top:10px;">
+              <strong>Disclosure example (student-friendly):</strong>
+              “I used an AI tool to help me brainstorm headings. I verified facts using my textbook and rewrote everything in my own words.”
+            </div>
+          </div>
+        </details>
+
+        <h2 id="safeguarding" style="margin-top:14px;">Safeguarding & sensitive disclosures</h2>
+        <div class="callout danger">
+          <strong>Important:</strong> This unit can trigger disclosures (bullying, blackmail, harassment, self-harm threats).
+          Follow your school’s safeguarding policy and reporting pathways.
+          <div class="mini">
+            If a student shares imminent harm or ongoing abuse: prioritise safety, do not promise confidentiality, and escalate appropriately.
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="cardish">
+            <h3>Do</h3>
+            <ul style="margin:8px 0 0 0;padding-left:18px;">
+              <li>Use placeholders in examples (<span class="kbd">[Name]</span>, <span class="kbd">[Username]</span>).</li>
+              <li>Encourage evidence capture <em>without sharing publicly</em>.</li>
+              <li>Offer private follow-up channels (counsellor / safeguarding lead).</li>
+            </ul>
+          </div>
+          <div class="cardish">
+            <h3>Avoid</h3>
+            <ul style="margin:8px 0 0 0;padding-left:18px;">
+              <li>Asking students to share real incidents publicly in class.</li>
+              <li>“Exposure” activities that amplify harm.</li>
+              <li>Collecting sensitive data unnecessarily.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h2 id="differentiation" style="margin-top:14px;">Differentiation & EAL support</h2>
+        <div class="callout cool">
+          <strong>Practical supports:</strong>
+          <ul style="margin:8px 0 0 0;padding-left:18px;">
+            <li>Provide sentence starters: “I chose this because…”, “A safer choice is…”, “The evidence I would save is…”</li>
+            <li>Allow bilingual notes for reflections (then final submission in target language if required).</li>
+            <li>Offer a glossary: <em>impersonation</em>, <em>phishing</em>, <em>two-factor authentication</em>, <em>bias</em>, <em>verify</em>.</li>
+            <li>Pair support: one student reads scenario, another summarises the risk and action.</li>
+          </ul>
+        </div>
+
+        <h2 id="implementation" style="margin-top:14px;">Implementation checklist</h2>
+        <div class="table-wrap" role="region" aria-label="Implementation checklist table">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:260px;">Item</th>
+                <th>Action</th>
+                <th style="width:220px;">Why it matters</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Device planning</strong></td>
+                <td>Decide: individual devices vs pairs. Remind students progress is device-only.</td>
+                <td class="muted">Prevents “lost progress” confusion.</td>
+              </tr>
+              <tr>
+                <td><strong>Evidence submission</strong></td>
+                <td>Choose a method: reflection downloads → LMS upload, or use Reflection Hub exports.</td>
+                <td class="muted">Creates an audit trail for assessment.</td>
+              </tr>
+              <tr>
+                <td><strong>School policy alignment</strong></td>
+                <td>Confirm your policy on AI use, cyberbullying reporting, and acceptable use.</td>
+                <td class="muted">Consistency + student safety.</td>
+              </tr>
+              <tr>
+                <td><strong>Safeguarding prep</strong></td>
+                <td>Know who to contact (counsellor, safeguarding lead) and how to document.</td>
+                <td class="muted">Fast response in sensitive cases.</td>
+              </tr>
+              <tr>
+                <td><strong>Parent communication (optional)</strong></td>
+                <td>Share a brief note: unit topics + what to do if a student reports an incident.</td>
+                <td class="muted">Shared understanding and support at home.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="export" style="margin-top:14px;">Export / print pack</h2>
+        <p class="muted">
+          Use the buttons below to download this guide for offline use. You can also add your own school-specific notes and export them.
+        </p>
+
+        <div class="toolbar">
+          <button class="btn btn-primary" id="btnDownloadGuide" type="button">Download Teacher Notes (.txt)</button>
+          <button class="btn btn-ghost" id="btnDownloadPlan" type="button">Download Lesson Plan Template (.txt)</button>
+        </div>
+
+        <div class="callout purple">
+          <strong>School-specific notes (optional):</strong>
+          <div class="mini">Type anything you want to append to the export (e.g., staff contacts, reporting forms, local policy). Saved locally on this device.</div>
+          <textarea id="schoolNotes" placeholder="Add school-specific notes here (contacts, policy links, internal procedures) ..."></textarea>
+
+          <div class="toolbar">
+            <button class="btn btn-primary" id="btnSaveSchoolNotes" type="button">Save Notes</button>
+            <button class="btn btn-ghost" id="btnExportNotesJson" type="button">Export Notes (.json)</button>
+            <button class="btn btn-danger" id="btnClearSchoolNotes" type="button">Clear Notes</button>
+          </div>
+
+          <div class="mini" id="notesHint">Not saved yet.</div>
+        </div>
+      </article>
+
+      <aside class="panel card side-card">
+        <h2>Progress Snapshot (This Device)</h2>
+        <p class="muted">Useful if you are demoing in class. Student progress does not sync across devices.</p>
+
+        <div class="callout">
+          <strong>Overall completion</strong>
+          <div class="row">
+            <div class="crumb">Modules completed</div>
+            <div class="pill" id="modDone">0/0</div>
+          </div>
+          <div class="bar" aria-hidden="true"><div id="modBar"></div></div>
+          <div class="row">
+            <div class="crumb">Percent</div>
+            <div class="pill" id="modPct">0%</div>
+          </div>
+          <div class="mini">Use <span class="kbd">Reflection Hub</span> to export reflections as a pack.</div>
+        </div>
+
+        <h2 style="margin-top:14px;">Quick links</h2>
+        <ul class="side-list">
+          <li><a href="index.html#modules">Module list (Home)</a></li>
+          <li><a href="reporting.html">Reporting Checklist</a> (best for safety planning)</li>
+          <li><a href="reflection-hub.html">Reflection Hub</a> (bulk export)</li>
+        </ul>
+
+        <div class="callout cool" style="margin-top:12px;">
+          <strong>Teacher tip:</strong>
+          <div class="mini">If students share a computer lab, ask them to download reflections each lesson, then use “Reset Progress” at the end of the session.</div>
+        </div>
+      </aside>
+    </section>
+
+    <footer class="footer card">
+      <div class="footer-left">
+        <h3>Prepared By</h3>
+        <p>ONG U KWAN MATTHEW (Student ID: 202509010048) and Joseph Tseu Ket Hiung (Student ID: 202507010056)</p>
+        <p class="muted">
+          Under the guidance of DR. SYAZA HAZIRAH BINTI MOHD HASHIM<br />
+          Master in Education (January 2026) • MOED7053 - Educational in Leadership in Technology
+        </p>
+      </div>
+      <div class="footer-right">
+        <a class="btn btn-primary" href="index.html">Back to Home</a>
+      </div>
+    </footer>
+  </main>
+
+  <script src="assets/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const NOTES_KEY = "DCSK_teacherNotes_schoolNotes_v1";
+      const $ = (sel) => document.querySelector(sel);
+
+      function downloadTextFile(filename, text) {
+        const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      function fileStamp() {
+        const dt = new Date();
+        const y = dt.getFullYear();
+        const m = String(dt.getMonth() + 1).padStart(2, "0");
+        const d = String(dt.getDate()).padStart(2, "0");
+        const hh = String(dt.getHours()).padStart(2, "0");
+        const mm = String(dt.getMinutes()).padStart(2, "0");
+        return `${y}${m}${d}_${hh}${mm}`;
+      }
+
+      function getSchoolNotes() {
+        return localStorage.getItem(NOTES_KEY) || "";
+      }
+      function setSchoolNotes(t) {
+        localStorage.setItem(NOTES_KEY, t || "");
+      }
+
+      function updateNotesHint() {
+        const txt = getSchoolNotes();
+        $("#notesHint").textContent = txt.trim().length
+          ? `Saved locally on this device. Length: ${txt.trim().length} characters.`
+          : "Not saved yet.";
+      }
+
+      // Reset all progress (site-wide)
+      $("#btnReset")?.addEventListener("click", () => {
+        const ok = confirm("Reset ALL module progress, quiz scores, and reflections on this device?");
+        if (!ok) return;
+        DCSK.resetProgress();
+        alert("Progress reset.");
+        window.location.reload();
+      });
+
+      // Sidebar snapshot
+      function updateSnapshot() {
+        const p = DCSK.loadProgress();
+        const mods = p.modules || {};
+        const ids = Object.keys(mods);
+        const total = ids.length;
+        const done = ids.reduce((acc, id) => {
+          const m = mods[id] || {};
+          const complete = (m.content === true && m.quiz === true && m.reflection === true);
+          return acc + (complete ? 1 : 0);
+        }, 0);
+
+        const pct = total ? Math.round((done / total) * 100) : 0;
+        $("#modDone").textContent = `${done}/${total || 0}`;
+        $("#modPct").textContent = `${pct}%`;
+        $("#modBar").style.width = pct + "%";
+      }
+
+      function teacherNotesText() {
+        const schoolNotes = getSchoolNotes().trim();
+        const lines = [
+          "Digital Citizenship Survival Kit — Teacher Notes",
+          `Exported: ${new Date().toLocaleString()}`,
+          "",
+          "Recommended flow:",
+          "1) Teach the skill (5–10 min) → 2) Practise (10–20 min) → 3) Reflect (5–10 min)",
+          "",
+          "Core objectives:",
+          "- Recognise key risks (bullying, scams, misinformation, privacy, AI misuse)",
+          "- Apply safe responses and reporting pathways",
+          "- Communicate respectfully and protect personal data",
+          "",
+          "Safeguarding reminder:",
+          "- Follow school safeguarding policy for threats/blackmail/self-harm/abuse disclosures.",
+          "",
+          "Evidence options:",
+          "- Students download reflections per module, or use Reflection Hub export.",
+          "",
+          "School-specific notes (appended):",
+          schoolNotes ? schoolNotes : "(None)"
+        ];
+        return lines.join("\n");
+      }
+
+      function lessonPlanTemplateText() {
+        const lines = [
+          "Lesson Plan Template — Digital Citizenship Survival Kit",
+          `Created: ${new Date().toLocaleString()}`,
+          "",
+          "Lesson title:",
+          "Class / Grade:",
+          "Time (minutes):",
+          "",
+          "Learning objective(s):",
+          "-",
+          "",
+          "Success criteria (student-friendly):",
+          "- I can...",
+          "",
+          "Starter (3–5 min):",
+          "-",
+          "",
+          "Main activity (15–25 min):",
+          "- Module page:",
+          "- Scenario discussion questions:",
+          "  1)",
+          "  2)",
+          "",
+          "Assessment (5 min):",
+          "- Quiz score / exit ticket:",
+          "",
+          "Reflection (5–10 min):",
+          "- Prompt:",
+          "",
+          "Safeguarding notes (if relevant):",
+          "-",
+          "",
+          "Homework / extension:",
+          "-"
+        ];
+        return lines.join("\n");
+      }
+
+      $("#btnDownloadGuide")?.addEventListener("click", () => {
+        downloadTextFile(`DCSK_TeacherNotes_${fileStamp()}.txt`, teacherNotesText());
+      });
+
+      $("#btnDownloadPlan")?.addEventListener("click", () => {
+        downloadTextFile(`DCSK_LessonPlanTemplate_${fileStamp()}.txt`, lessonPlanTemplateText());
+      });
+
+      $("#btnSaveSchoolNotes")?.addEventListener("click", () => {
+        setSchoolNotes($("#schoolNotes").value || "");
+        updateNotesHint();
+        alert("Saved locally on this device.");
+      });
+
+      $("#btnClearSchoolNotes")?.addEventListener("click", () => {
+        const ok = confirm("Clear your school-specific notes on this device?");
+        if (!ok) return;
+        $("#schoolNotes").value = "";
+        setSchoolNotes("");
+        updateNotesHint();
+      });
+
+      $("#btnExportNotesJson")?.addEventListener("click", () => {
+        const obj = {
+          exportedAt: new Date().toISOString(),
+          schoolNotes: getSchoolNotes() || ""
+        };
+        downloadTextFile(`DCSK_TeacherNotes_SchoolNotes_${fileStamp()}.json`, JSON.stringify(obj, null, 2));
+      });
+
+      // Init hydrate
+      $("#schoolNotes").value = getSchoolNotes();
+      updateNotesHint();
+      updateSnapshot();
+    });
+  </script>
+</body>
+</html>

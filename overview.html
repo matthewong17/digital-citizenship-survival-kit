@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Module Overview • Digital Citizenship Survival Kit</title>
+  <meta name="description" content="Module overview: target learners, aims, learning outcomes, structure, assessment approach, and digital leadership elements." />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <style>
+    /* Page-specific styles (kept minimal; main look comes from assets/styles.css) */
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px; flex-wrap:wrap;
+      padding: 14px 16px;
+      margin-top: 14px;
+    }
+    .nav .left{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+    .nav .right{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+    .crumb{color: var(--muted); font-weight:800}
+    .two-col{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    @media (max-width: 900px){
+      .two-col{grid-template-columns:1fr}
+    }
+    .panel{padding:16px}
+    .kpi-row{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:10px;
+      margin-top: 10px;
+    }
+    @media (max-width: 700px){
+      .kpi-row{grid-template-columns:1fr}
+    }
+    .kpi{
+      padding: 12px;
+      border-radius: var(--radius);
+      background: rgba(0,0,0,.12);
+      border: 1px solid rgba(255,255,255,.14);
+    }
+    .kpi .big{font-weight:950; font-size:1.15rem}
+    .kpi .small{color:var(--muted); font-weight:800; margin-top:4px}
+    .callout{
+      border-radius: var(--radius2);
+      border: 1px solid rgba(124,92,255,.35);
+      background: rgba(124,92,255,.10);
+      padding: 14px;
+      margin-top: 10px;
+    }
+    .list{
+      margin: 8px 0 0 0;
+      padding-left: 18px;
+    }
+    .list li{margin: 8px 0}
+    .outcomes{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:10px;
+      margin-top: 10px;
+    }
+    @media (max-width: 760px){
+      .outcomes{grid-template-columns:1fr}
+    }
+    .outcome{
+      padding: 12px;
+      border-radius: var(--radius2);
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.14);
+    }
+    .outcome h4{margin-bottom:6px}
+    .tag{
+      display:inline-block;
+      font-weight:900;
+      font-size:.82rem;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.18);
+      background: rgba(0,0,0,.12);
+      margin-right: 8px;
+      margin-bottom: 8px;
+    }
+    .status-row{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-top: 12px;
+    }
+    .status{
+      display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+      color: var(--muted); font-weight:800;
+    }
+    .dot{
+      width:10px; height:10px; border-radius: 50%;
+      background: rgba(255,255,255,.25);
+      box-shadow: 0 0 0 6px rgba(255,255,255,.06);
+    }
+    .dot.done{
+      background: rgba(53,226,154,.95);
+      box-shadow: 0 0 0 6px rgba(53,226,154,.12);
+    }
+    .accordion details{
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.10);
+      border-radius: var(--radius2);
+      padding: 12px 12px;
+      margin-top: 10px;
+    }
+    .accordion summary{
+      cursor:pointer;
+      font-weight:950;
+      outline:none;
+    }
+    .accordion .inner{
+      margin-top: 10px;
+      color: var(--muted);
+    }
+    .mini-map{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:10px;
+      margin-top: 10px;
+    }
+    .map-item{
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      border-radius: var(--radius2);
+      padding: 12px;
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      align-items:flex-start;
+    }
+    .map-item .title{font-weight:950}
+    .map-item .desc{color:var(--muted); margin-top:4px}
+    .map-item .actions{display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end}
+  </style>
+</head>
+
+<body>
+  <!-- Background layers -->
+  <div class="bg">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+    <div class="grid"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">DCSK</div>
+      <div class="brand-text">
+        <h1>Module Overview</h1>
+        <p class="subtitle">What you’ll learn • How it works • How to get help</p>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <a class="btn btn-ghost" href="index.html">Home</a>
+      <a class="btn btn-primary" href="cyberbullying.html">Start Module 1</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Navigation / breadcrumb -->
+    <section class="nav card">
+      <div class="left">
+        <span class="crumb">Digital Citizenship Survival Kit</span>
+        <span class="crumb">›</span>
+        <span class="crumb"><strong>Overview</strong></span>
+      </div>
+      <div class="right">
+        <a class="btn btn-ghost" href="leadership.html">Digital Leadership</a>
+        <a class="btn btn-ghost" href="reporting.html">Reporting Checklist</a>
+      </div>
+    </section>
+
+    <section class="two-col">
+      <!-- Main content -->
+      <article class="panel card">
+        <h2>1) Target Learners</h2>
+        <div class="kpi-row" role="list">
+          <div class="kpi" role="listitem">
+            <div class="big">Year 7–11</div>
+            <div class="small">International secondary (IGCSE)</div>
+          </div>
+          <div class="kpi" role="listitem">
+            <div class="big">Ages 13–17</div>
+            <div class="small">Teen-focused scenarios + language</div>
+          </div>
+          <div class="kpi" role="listitem">
+            <div class="big">Blended-ready</div>
+            <div class="small">Works in class or at home</div>
+          </div>
+        </div>
+
+        <div class="callout">
+          <strong>Module Theme:</strong> A practical “survival kit” for safe, ethical, and responsible online behaviour—supporting a positive school culture and prevention practices.
+        </div>
+
+        <h2 style="margin-top:14px;">2) Aims</h2>
+        <ul class="list">
+          <li>Help students recognise risks (cyberbullying, scams, misinformation) and act safely.</li>
+          <li>Build respectful online communication and community norms (netiquette).</li>
+          <li>Support ethical technology and AI use aligned with academic integrity.</li>
+          <li>Strengthen help-seeking and reporting pathways within the school structure.</li>
+          <li>Encourage students to become positive digital role models (“digital leaders”).</li>
+        </ul>
+
+        <h2 style="margin-top:14px;">3) Learning Outcomes</h2>
+        <p class="muted">By the end of the e-module, students will be able to:</p>
+
+        <div class="outcomes">
+          <div class="outcome">
+            <span class="tag">Cyberbullying</span>
+            <h4>Identify, Respond, Report</h4>
+            <p>Recognise cyberbullying behaviours, choose safe responses, and use the school reporting pathway appropriately.</p>
+          </div>
+
+          <div class="outcome">
+            <span class="tag">Scams & Safety</span>
+            <h4>Protect Privacy + Accounts</h4>
+            <p>Spot phishing and scam tactics, practise strong password habits, and protect personal data.</p>
+          </div>
+
+          <div class="outcome">
+            <span class="tag">Misinformation</span>
+            <h4>Verify Before You Share</h4>
+            <p>Evaluate claims critically using verification strategies (source checks, cross-referencing, evidence quality).</p>
+          </div>
+
+          <div class="outcome">
+            <span class="tag">Netiquette</span>
+            <h4>Communicate Respectfully</h4>
+            <p>Apply netiquette and empathy to maintain healthy online conversations and school community norms.</p>
+          </div>
+
+          <div class="outcome">
+            <span class="tag">Responsible AI</span>
+            <h4>Use AI Ethically</h4>
+            <p>Use AI tools responsibly, verify outputs, cite appropriately when required, and maintain academic integrity.</p>
+          </div>
+
+          <div class="outcome">
+            <span class="tag">Digital Leadership</span>
+            <h4>Support School Culture</h4>
+            <p>Explain how digital citizenship habits and reporting practices strengthen prevention, wellbeing, and a safe learning culture.</p>
+          </div>
+        </div>
+
+        <h2 style="margin-top:14px;">4) How the Module is Structured</h2>
+        <div class="accordion">
+          <details open>
+            <summary>Each module includes three parts</summary>
+            <div class="inner">
+              <ul class="list">
+                <li><strong>Interactive learning:</strong> scenario-based choices with immediate consequences and guidance.</li>
+                <li><strong>Mini quiz:</strong> instant feedback + scoring saved to your progress tracker.</li>
+                <li><strong>Reflection:</strong> short journal prompts; you can save and download your response as evidence.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>Suggested pacing (flexible)</summary>
+            <div class="inner">
+              <ul class="list">
+                <li><strong>In-class:</strong> 20–30 minutes per module + 5 minutes reflection.</li>
+                <li><strong>Homework:</strong> complete quiz + reflection; bring questions to next lesson.</li>
+                <li><strong>Advisory / PSHE:</strong> one module per week with discussion.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>Accessibility & inclusion</summary>
+            <div class="inner">
+              <ul class="list">
+                <li>Clear headings, short paragraphs, and consistent layout for easier reading.</li>
+                <li>Keyboard-friendly controls (buttons/links) and readable contrast.</li>
+                <li>Reflection downloads allow alternative submission formats.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <h2 style="margin-top:14px;">5) Assessment Approach (Mini-Quizzes)</h2>
+        <p>
+          The module uses <strong>low-stakes quizzes</strong> to check understanding and provide feedback.
+          Scores are saved locally on the device for progress tracking.
+        </p>
+        <ul class="list">
+          <li><strong>Formative:</strong> feedback explains *why* an option is safer or more ethical.</li>
+          <li><strong>Skills-based:</strong> focus on decision-making, verification, and reporting steps.</li>
+          <li><strong>Evidence:</strong> reflections can be downloaded and submitted if required by the teacher.</li>
+        </ul>
+
+        <div class="status-row">
+          <div class="status" aria-live="polite">
+            <span class="dot" id="overviewDot"></span>
+            <span id="overviewStatusText">Overview not yet marked as completed.</span>
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-primary" id="btnMarkDone" type="button">Mark Overview as Done</button>
+            <a class="btn btn-ghost" href="index.html#modules">Back to Modules</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Sidebar: quick map + school support -->
+      <aside class="panel card">
+        <h2>Quick Start Map</h2>
+        <p class="muted">Pick a module. Your progress saves automatically.</p>
+
+        <div class="mini-map">
+          <div class="map-item">
+            <div>
+              <div class="title">1) Cyberbullying</div>
+              <div class="desc">Identify • Respond • Report</div>
+            </div>
+            <div class="actions">
+              <a class="btn btn-primary" href="cyberbullying.html">Open</a>
+            </div>
+          </div>
+
+          <div class="map-item">
+            <div>
+              <div class="title">2) Online Scams & Safety</div>
+              <div class="desc">Phishing • Privacy • Passwords</div>
+            </div>
+            <div class="actions">
+              <a class="btn btn-primary" href="scams.html">Open</a>
+            </div>
+          </div>
+
+          <div class="map-item">
+            <div>
+              <div class="title">3) Fake News & Misinformation</div>
+              <div class="desc">Verify • Cross-check • Evaluate</div>
+            </div>
+            <div class="actions">
+              <a class="btn btn-primary" href="misinformation.html">Open</a>
+            </div>
+          </div>
+
+          <div class="map-item">
+            <div>
+              <div class="title">4) Online Etiquette (Netiquette)</div>
+              <div class="desc">Respect • Tone • Boundaries</div>
+            </div>
+            <div class="actions">
+              <a class="btn btn-primary" href="netiquette.html">Open</a>
+            </div>
+          </div>
+
+          <div class="map-item">
+            <div>
+              <div class="title">5) Responsible AI Use</div>
+              <div class="desc">Ethics • Integrity • Verification</div>
+            </div>
+            <div class="actions">
+              <a class="btn btn-primary" href="responsible-ai.html">Open</a>
+            </div>
+          </div>
+        </div>
+
+        <h2 style="margin-top:14px;">Need Help? Use the School Pathway</h2>
+        <p class="muted">If you feel unsafe or unsure, report early.</p>
+        <ul class="list">
+          <li><strong>School Counsellor</strong> → wellbeing support + guidance</li>
+          <li><strong>Senior Assistants</strong> → coordinated action</li>
+          <li><strong>Deputy Principal</strong> → serious/repeated cases</li>
+          <li><strong>Principal</strong> → major cases + whole-school decisions</li>
+        </ul>
+
+        <div class="callout" style="border-color: rgba(0,210,255,.35); background: rgba(0,210,255,.10);">
+          <strong>Digital Leadership link:</strong> Consistent reporting steps + clear roles reduce harm, support victims, and build a safer school culture.
+          <div style="margin-top:10px;">
+            <a class="btn btn-ghost" href="leadership.html">Read the Implementation Plan</a>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <footer class="footer card">
+      <div class="footer-left">
+        <h3>Prepared By</h3>
+        <p>
+          ONG U KWAN MATTHEW (Student ID: 202509010048) and Joseph Tseu Ket Hiung (Student ID: 202507010056)
+        </p>
+        <p class="muted">
+          Under the guidance of DR. SYAZA HAZIRAH BINTI MOHD HASHIM<br />
+          Master in Education (January 2026) • MOED7053 - Educational in Leadership in Technology
+        </p>
+      </div>
+      <div class="footer-right">
+        <a class="btn btn-ghost" href="index.html">Home</a>
+        <a class="btn btn-primary" href="cyberbullying.html">Next: Cyberbullying</a>
+      </div>
+    </footer>
+  </main>
+
+  <script src="assets/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Update status dot from progress
+      const p = DCSK.loadProgress();
+      const done = !!(p.modules?.overview?.content);
+
+      const dot = document.getElementById("overviewDot");
+      const text = document.getElementById("overviewStatusText");
+      const btn = document.getElementById("btnMarkDone");
+
+      const render = (isDone) => {
+        dot?.classList.toggle("done", isDone);
+        if (text) text.textContent = isDone
+          ? "Overview completed. Nice—move to Module 1 when ready."
+          : "Overview not yet marked as completed.";
+        if (btn) btn.textContent = isDone ? "Completed ✓" : "Mark Overview as Done";
+        if (btn) btn.disabled = isDone;
+      };
+
+      render(done);
+
+      // Mark as done
+      btn?.addEventListener("click", () => {
+        DCSK.setTaskDone("overview", "content", true);
+        render(true);
+
+        // Small celebration if user wants to feel momentum
+        DCSK.fireConfettiOnce(1400);
+      });
+    });
+  </script>
+</body>
+</html>

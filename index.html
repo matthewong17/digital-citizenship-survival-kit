@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Digital Citizenship Survival Kit</title>
+  <meta name="description" content="Digital Citizenship Survival Kit e-module for IGCSE secondary students (Year 7–11), promoting safe, ethical, responsible online behaviour." />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+
+<body>
+  <!-- Background decorative layers -->
+  <div class="bg">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+    <div class="grid"></div>
+  </div>
+
+  <!-- Confetti Canvas (only shows on completion) -->
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">DCSK</div>
+      <div class="brand-text">
+        <h1>Digital Citizenship Survival Kit</h1>
+        <p class="subtitle">Bright skills for a safer, smarter online life (Year 7–11 • IGCSE)</p>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <button class="btn btn-ghost" id="btnHow" type="button">How this works</button>
+      <button class="btn btn-danger" id="btnReset" type="button">Reset Progress</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Overview + Outcomes -->
+    <section class="hero card">
+      <div class="hero-left">
+        <h2>Welcome, Digital Explorers</h2>
+        <p>
+          This e-module helps you build confident online habits—so you can
+          learn, create, and connect safely and respectfully.
+        </p>
+
+        <div class="pill-row">
+          <span class="pill">Safe</span>
+          <span class="pill">Ethical</span>
+          <span class="pill">Responsible</span>
+          <span class="pill">IGCSE-ready</span>
+        </div>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" href="overview.html">Start Here: Module Overview</a>
+          <a class="btn btn-ghost" href="#modules">Jump to Modules</a>
+        </div>
+
+        <div class="micro-note">
+          Tip: Your progress saves automatically on this device.
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="progress-card">
+          <div class="progress-header">
+            <h3>Your Progress</h3>
+            <p class="muted">Complete each module’s learning + quiz + reflection.</p>
+          </div>
+
+          <div class="progress-ring-wrap">
+            <svg class="progress-ring" viewBox="0 0 120 120" role="img" aria-label="Overall progress">
+              <circle class="ring-bg" cx="60" cy="60" r="46"></circle>
+              <circle class="ring-fg" cx="60" cy="60" r="46" stroke-dasharray="289" stroke-dashoffset="289"></circle>
+            </svg>
+            <div class="ring-label">
+              <div class="ring-percent" id="overallPercent">0%</div>
+              <div class="ring-sub">overall</div>
+            </div>
+          </div>
+
+          <div class="progress-stats">
+            <div class="stat">
+              <div class="stat-num" id="doneCount">0</div>
+              <div class="stat-label">tasks done</div>
+            </div>
+            <div class="stat">
+              <div class="stat-num" id="totalCount">0</div>
+              <div class="stat-label">total tasks</div>
+            </div>
+            <div class="stat">
+              <div class="stat-num" id="streakHint">★</div>
+              <div class="stat-label">keep going</div>
+            </div>
+          </div>
+
+          <div class="completion-banner" id="completionBanner" hidden>
+            <h4>Mission Complete!</h4>
+            <p>You finished the Survival Kit. You are ready to lead by example online.</p>
+            <a class="btn btn-primary" href="leadership.html">See Digital Leadership Plan</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modules grid -->
+    <section id="modules" class="section">
+      <div class="section-head">
+        <h2>Modules</h2>
+        <p class="muted">
+          Each module includes: interactive scenarios, a mini-quiz with feedback, and a short reflection you can download.
+        </p>
+      </div>
+
+      <div class="grid-cards" id="moduleGrid">
+        <!-- Cards injected by JS for consistent progress badges -->
+      </div>
+    </section>
+
+    <!-- Reporting steps (tailored chain) -->
+    <section class="section">
+      <div class="section-head">
+        <h2>When Something Feels Wrong Online</h2>
+        <p class="muted">Use this school-friendly reporting pathway. You are not alone.</p>
+      </div>
+
+      <div class="steps card">
+        <ol class="step-list">
+          <li>
+            <div class="step-title">Pause + Save Evidence</div>
+            <div class="step-body">Do not reply. Screenshot messages/posts, note usernames, dates, and where it happened.</div>
+          </li>
+          <li>
+            <div class="step-title">Tell a Trusted Adult</div>
+            <div class="step-body">A parent/guardian, your form tutor, or a teacher can help you take next steps.</div>
+          </li>
+          <li>
+            <div class="step-title">Report to School Counsellor</div>
+            <div class="step-body">Start here for wellbeing support and confidential guidance.</div>
+          </li>
+          <li>
+            <div class="step-title">Escalate to Senior Assistants</div>
+            <div class="step-body">For coordinated action (discipline, safeguarding, class-level interventions).</div>
+          </li>
+          <li>
+            <div class="step-title">Deputy Principal</div>
+            <div class="step-body">For serious, repeated, or high-risk incidents requiring formal school action.</div>
+          </li>
+          <li>
+            <div class="step-title">Principal</div>
+            <div class="step-body">For major cases, external coordination, and whole-school directives.</div>
+          </li>
+        </ol>
+
+        <div class="steps-footer">
+          <a class="btn btn-ghost" href="cyberbullying.html">Go to Cyberbullying Module</a>
+          <a class="btn btn-primary" href="reporting.html">Open Reporting Checklist</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer attribution -->
+    <footer class="footer card">
+      <div class="footer-left">
+        <h3>Prepared By</h3>
+        <p>
+          ONG U KWAN MATTHEW (Student ID: 202509010048) and Joseph Tseu Ket Hiung (Student ID: 202507010056)
+        </p>
+        <p class="muted">
+          Under the guidance of DR. SYAZA HAZIRAH BINTI MOHD HASHIM<br />
+          Master in Education (January 2026) • MOED7053 - Educational in Leadership in Technology
+        </p>
+      </div>
+
+      <div class="footer-right">
+        <a class="btn btn-ghost" href="leadership.html">Digital Leadership</a>
+        <a class="btn btn-ghost" href="reflection-hub.html">Reflection Hub</a>
+        <a class="btn btn-ghost" href="teacher-notes.html">Teacher Notes</a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Modal: How it works -->
+  <dialog class="modal" id="howModal" aria-label="How this module works">
+    <div class="modal-inner">
+      <div class="modal-head">
+        <h3>How this e-module works</h3>
+        <button class="icon-btn" id="btnCloseHow" type="button" aria-label="Close">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <ul class="bullets">
+          <li><strong>Learn:</strong> Read + do scenario choices.</li>
+          <li><strong>Quiz:</strong> Instant feedback + score saved.</li>
+          <li><strong>Reflect:</strong> Short journal entry; download as a file for submission.</li>
+          <li><strong>Progress:</strong> Saved on your device using your browser storage.</li>
+          <li><strong>Reset:</strong> You can clear all progress anytime.</li>
+        </ul>
+        <p class="muted">
+          Privacy note: This demo stores progress on this device only (no login, no server).
+        </p>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="btnGoOverview" type="button">Go to Overview</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="assets/app.js"></script>
+  <script>
+    // Build module cards + bind UI
+    document.addEventListener("DOMContentLoaded", () => {
+      DCSK.initHomePage();
+    });
+  </script>
+</body>
+</html>

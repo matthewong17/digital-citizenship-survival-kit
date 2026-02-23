@@ -1,0 +1,821 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Online Scams & Safety • Digital Citizenship Survival Kit</title>
+  <meta name="description" content="Online scams and safety module: phishing, privacy, passwords, and safe habits. Includes scenarios, quiz with feedback, reflection download, and progress tracking." />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <style>
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 16px;margin-top:14px}
+    .crumb{color:var(--muted);font-weight:800}
+    .layout{display:grid;grid-template-columns:1.1fr .9fr;gap:12px;margin-top:12px;align-items:start}
+    @media (max-width: 950px){.layout{grid-template-columns:1fr}}
+    .panel{padding:16px}
+    .meta-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+    .chip{display:inline-flex;gap:8px;align-items:center;font-weight:900;font-size:.86rem;padding:8px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.12)}
+    .chip .dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.25);box-shadow:0 0 0 6px rgba(255,255,255,.06)}
+    .chip.done .dot{background:rgba(53,226,154,.95);box-shadow:0 0 0 6px rgba(53,226,154,.12)}
+    .callout{border-radius:var(--radius2);border:1px solid rgba(255,204,102,.40);background:rgba(255,204,102,.10);padding:14px;margin-top:12px}
+    .callout strong{display:block;margin-bottom:6px}
+    .mini{color:var(--muted);font-weight:800;margin-top:6px;font-size:.95rem}
+
+    /* Scenario UI */
+    .scenario{margin-top:12px;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.10);border-radius:var(--radius2);overflow:hidden}
+    .scenario-head{padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    .scenario-head .title{font-weight:950}
+    .scenario-body{padding:14px}
+    .msg{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);border-radius:16px;padding:12px;margin:10px 0}
+    .msg .label{font-weight:950;margin-bottom:6px}
+    .choices{display:grid;gap:10px;margin-top:10px}
+    .choice{text-align:left;width:100%;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.12);color:var(--text);padding:12px;border-radius:16px;cursor:pointer;transition:transform .12s ease,border-color .12s ease,background .12s ease;font-weight:850}
+    .choice:hover{transform:translateY(-1px);border-color:rgba(255,255,255,.28)}
+    .choice:disabled{opacity:.65;cursor:not-allowed;transform:none}
+    .feedback{margin-top:12px;padding:12px;border-radius:var(--radius2);border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06)}
+    .feedback.good{border-color:rgba(53,226,154,.45);background:rgba(53,226,154,.10)}
+    .feedback.warn{border-color:rgba(255,204,102,.45);background:rgba(255,204,102,.10)}
+    .feedback.bad{border-color:rgba(255,77,109,.45);background:rgba(255,77,109,.10)}
+    .feedback h4{margin:0 0 6px 0}
+    .next-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+
+    /* Quiz */
+    .quiz{margin-top:12px;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.10);border-radius:var(--radius2);overflow:hidden}
+    .quiz-head{padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    .q-card{padding:14px;border-bottom:1px solid rgba(255,255,255,.10)}
+    .q-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
+    .q-title{font-weight:950;font-size:1.02rem}
+    .q-sub{color:var(--muted);font-weight:800;margin-top:6px}
+    .opts{display:grid;gap:10px;margin-top:10px}
+    .opt{display:flex;gap:10px;align-items:flex-start;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);padding:12px;border-radius:16px;cursor:pointer}
+    .opt input{margin-top:3px}
+    .q-feedback{margin-top:10px}
+    .scorebar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px}
+    .score-pill{font-weight:950;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.12);padding:8px 10px;border-radius:999px}
+
+    /* Reflection */
+    .reflection textarea{width:100%;min-height:180px;resize:vertical;border-radius:16px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.18);color:var(--text);padding:12px;font:inherit;line-height:1.5;outline:none}
+    .reflection textarea:focus{border-color:rgba(0,210,255,.55);box-shadow:0 0 0 4px rgba(0,210,255,.12)}
+    .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+    .smallnote{color:var(--muted);font-weight:800;margin-top:6px}
+
+    /* Sidebar */
+    .side-card{padding:16px}
+    .step-list{margin:0;padding-left:18px}
+    .step-list li{margin:10px 0}
+    .step-title{font-weight:950}
+    .step-body{color:var(--muted);margin-top:4px}
+    .mini-progress{margin-top:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);border-radius:var(--radius2);padding:12px}
+    .mini-progress .row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px}
+    .bar{height:10px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden;border:1px solid rgba(255,255,255,.12)}
+    .bar>div{height:100%;width:0%;background:linear-gradient(135deg,rgba(124,92,255,.95),rgba(0,210,255,.92));border-radius:999px;transition:width .25s ease}
+    .danger{border-color:rgba(255,77,109,.35);background:rgba(255,77,109,.10)}
+    .cool{border-color:rgba(0,210,255,.35);background:rgba(0,210,255,.10)}
+    .kbd{
+      font-weight:950;
+      padding:2px 8px;
+      border-radius:10px;
+      border:1px solid rgba(255,255,255,.18);
+      background:rgba(0,0,0,.12);
+      display:inline-block;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bg">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+    <div class="grid"></div>
+  </div>
+
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">DCSK</div>
+      <div class="brand-text">
+        <h1>2) Online Scams & Safety</h1>
+        <p class="subtitle">Phishing • Privacy • Passwords • Safe habits</p>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <a class="btn btn-ghost" href="index.html">Home</a>
+      <button class="btn btn-danger" id="btnReset" type="button">Reset Progress</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="nav card">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <span class="crumb">Modules</span>
+        <span class="crumb">›</span>
+        <span class="crumb"><strong>Online Scams & Safety</strong></span>
+
+        <div class="meta-row">
+          <span class="chip" id="chipLearn"><span class="dot" aria-hidden="true"></span>Learn</span>
+          <span class="chip" id="chipQuiz"><span class="dot" aria-hidden="true"></span>Quiz</span>
+          <span class="chip" id="chipReflect"><span class="dot" aria-hidden="true"></span>Reflect</span>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="btn btn-ghost" href="cyberbullying.html">Previous: Cyberbullying</a>
+        <a class="btn btn-ghost" href="reporting.html">Reporting Checklist</a>
+        <a class="btn btn-primary" href="misinformation.html">Next Module: Misinformation</a>
+      </div>
+    </section>
+
+    <section class="layout">
+      <article class="panel card">
+        <h2>What are Online Scams?</h2>
+        <p>
+          Online scams are attempts to trick you into giving away money, passwords, private information, or access to your accounts.
+          Scammers often use urgency (“act now”), fear (“your account will be banned”), rewards (“you won a prize”), or impersonation
+          (pretending to be a teacher, company, bank, or friend).
+        </p>
+
+        <div class="callout cool">
+          <strong>Quick safety habit:</strong> If a message creates urgency, pause and verify using a trusted method (official website/app, known phone number, or in-person).
+          <div class="mini">Do not click first; check first.</div>
+        </div>
+
+        <h2 style="margin-top:14px;">Interactive Scenario Lab</h2>
+        <p class="muted">
+          Choose what you would do next. Finish all scenarios to mark <strong>Learn</strong> as done.
+        </p>
+
+        <div class="scenario" id="scenarioBox" aria-live="polite">
+          <div class="scenario-head">
+            <div class="title" id="scTitle">Scenario</div>
+            <div class="crumb" id="scMeter">Step</div>
+          </div>
+          <div class="scenario-body">
+            <div id="scContent"></div>
+            <div class="choices" id="scChoices"></div>
+            <div id="scFeedback"></div>
+            <div class="next-row" id="scNextRow" hidden>
+              <button class="btn btn-primary" id="btnNextScenario" type="button">Next Scenario</button>
+              <button class="btn btn-ghost" id="btnRetryScenario" type="button">Try a Different Choice</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="next-row" style="margin-top:12px;">
+          <button class="btn btn-primary" id="btnMarkLearnDone" type="button">Mark Learning as Done</button>
+          <a class="btn btn-ghost" href="#quiz">Skip to Quiz</a>
+        </div>
+
+        <hr style="border:none;border-top:1px solid rgba(255,255,255,.14);margin:16px 0;">
+
+        <h2 id="quiz">Mini Quiz (with Feedback)</h2>
+        <p class="muted">
+          Answer all questions and submit to see your score and explanations. Your score is saved to your progress tracker.
+        </p>
+
+        <div class="quiz" id="quizBox">
+          <div class="quiz-head">
+            <div style="font-weight:950;">Scams & Safety Quiz</div>
+            <div class="crumb" id="quizSavedHint">Not submitted yet</div>
+          </div>
+
+          <div id="quizQuestions"></div>
+
+          <div class="scorebar">
+            <div class="score-pill" id="scorePill">Score: —</div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="btn btn-primary" id="btnSubmitQuiz" type="button">Submit Quiz</button>
+              <button class="btn btn-ghost" id="btnResetQuiz" type="button">Reset Quiz</button>
+            </div>
+          </div>
+        </div>
+
+        <hr style="border:none;border-top:1px solid rgba(255,255,255,.14);margin:16px 0;">
+
+        <h2 id="reflection">Reflection (Downloadable)</h2>
+        <p class="muted">
+          Write a short journal entry. When you save, your progress marks <strong>Reflect</strong> as done.
+          You can download a copy as evidence for your teacher.
+        </p>
+
+        <div class="reflection">
+          <div class="callout" style="border-color: rgba(124,92,255,.35); background: rgba(124,92,255,.10);">
+            <strong>Reflection prompts (choose 2–3):</strong>
+            <ul style="margin: 8px 0 0 0; padding-left: 18px;">
+              <li>What are 3 “red flags” that a message might be a scam?</li>
+              <li>What is one safe way to verify a link or account?</li>
+              <li>How can strong passwords and MFA (2-step verification) protect you?</li>
+              <li>If you clicked a suspicious link, what should you do immediately?</li>
+            </ul>
+          </div>
+
+          <textarea id="reflectionText" placeholder="Type your reflection here..."></textarea>
+
+          <div class="toolbar">
+            <button class="btn btn-primary" id="btnSaveReflection" type="button">Save Reflection</button>
+            <button class="btn btn-ghost" id="btnDownloadReflection" type="button">Download (.txt)</button>
+            <button class="btn btn-danger" id="btnClearReflection" type="button">Clear</button>
+          </div>
+
+          <div class="smallnote" id="reflectionHint">Not saved yet.</div>
+        </div>
+
+        <div class="callout" style="margin-top:14px;border-color: rgba(53,226,154,.45); background: rgba(53,226,154,.10);">
+          <strong>Completion tip:</strong> When Learn + Quiz + Reflect are done, this module becomes <em>Complete</em> on the homepage progress tracker.
+        </div>
+      </article>
+
+      <aside class="panel card side-card">
+        <h2>Quick Progress</h2>
+        <p class="muted">This device only (no login). Use “Reset” if you are sharing a computer.</p>
+
+        <div class="mini-progress" aria-live="polite">
+          <div class="row">
+            <div style="font-weight:950;">This module</div>
+            <div class="crumb" id="modPercent">0%</div>
+          </div>
+          <div class="bar" aria-hidden="true"><div id="modBar"></div></div>
+          <div class="row">
+            <div class="crumb" id="modTasks">0/3 tasks done</div>
+            <a class="btn btn-ghost" href="index.html#modules">View all modules</a>
+          </div>
+        </div>
+
+        <h2 style="margin-top:14px;">Scam-Spotting Checklist (S.H.I.E.L.D.)</h2>
+        <div class="callout">
+          <strong>S.H.I.E.L.D.</strong>
+          <ol class="step-list">
+            <li><span class="step-title">S — Sender</span><div class="step-body">Is the account/address slightly “off” or newly created?</div></li>
+            <li><span class="step-title">H — Hurry</span><div class="step-body">Does it pressure you with urgency or fear?</div></li>
+            <li><span class="step-title">I — Information</span><div class="step-body">Does it ask for passwords, codes, or personal data?</div></li>
+            <li><span class="step-title">E — Errors</span><div class="step-body">Spelling/grammar mistakes, weird formatting, strange links?</div></li>
+            <li><span class="step-title">L — Link check</span><div class="step-body">Hover/long-press to preview. Use official apps/websites instead.</div></li>
+            <li><span class="step-title">D — Decide safely</span><div class="step-body">Do not click. Verify via a trusted channel. Report if unsure.</div></li>
+          </ol>
+          <div class="mini">
+            Tip: On desktop, hover links; on mobile, long-press to preview. If you cannot verify, do not proceed.
+          </div>
+        </div>
+
+        <h2 style="margin-top:14px;">If You Clicked Something Suspicious</h2>
+        <div class="callout danger">
+          <strong>Do this immediately:</strong>
+          <ol class="step-list">
+            <li><div class="step-title">Disconnect + close</div><div class="step-body">Close the tab/app. If possible, disconnect from Wi‑Fi temporarily.</div></li>
+            <li><div class="step-title">Change your password</div><div class="step-body">Use a strong new password (unique). Do not reuse old ones.</div></li>
+            <li><div class="step-title">Turn on MFA</div><div class="step-body">Enable 2-step verification so logins require a second code.</div></li>
+            <li><div class="step-title">Tell a trusted adult / school staff</div><div class="step-body">Get help quickly to prevent account loss or money loss.</div></li>
+          </ol>
+          <div class="mini">
+            If school accounts are involved, report using the school pathway and follow school ICT support advice.
+          </div>
+        </div>
+
+        <h2 style="margin-top:14px;">Password Basics</h2>
+        <div class="callout cool">
+          <strong>Use a passphrase:</strong> 4–5 random words + symbols (easy to remember, hard to guess).<br />
+          Example pattern: <span class="kbd">Word-Word-Word-Word</span>
+          <div class="mini">Never share OTP codes. No teacher or company should ask for your login codes in chat.</div>
+        </div>
+      </aside>
+    </section>
+
+    <footer class="footer card">
+      <div class="footer-left">
+        <h3>Prepared By</h3>
+        <p>ONG U KWAN MATTHEW (Student ID: 202509010048) and Joseph Tseu Ket Hiung (Student ID: 202507010056)</p>
+        <p class="muted">
+          Under the guidance of DR. SYAZA HAZIRAH BINTI MOHD HASHIM<br />
+          Master in Education (January 2026) • MOED7053 - Educational in Leadership in Technology
+        </p>
+      </div>
+      <div class="footer-right">
+        <a class="btn btn-ghost" href="cyberbullying.html">Previous</a>
+        <a class="btn btn-primary" href="misinformation.html">Next: Misinformation</a>
+      </div>
+    </footer>
+  </main>
+
+  <script src="assets/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const MODULE_ID = "scams";
+
+      // ---------- Helpers ----------
+      const $ = (sel) => document.querySelector(sel);
+      const escapeText = (s) => (s || "").replace(/[&<>"']/g, (c) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+      }[c]));
+
+      function setChip(chipEl, done){ chipEl?.classList.toggle("done", !!done); }
+
+      function updateSideProgress(){
+        const p = DCSK.loadProgress();
+        const m = p.modules?.[MODULE_ID] || {};
+        const tasks = ["content","quiz","reflection"];
+        const doneCount = tasks.reduce((acc,t)=> acc + (m[t] === true ? 1 : 0), 0);
+        const percent = Math.round((doneCount / tasks.length) * 100);
+
+        $("#modBar") && ($("#modBar").style.width = percent + "%");
+        $("#modPercent") && ($("#modPercent").textContent = percent + "%");
+        $("#modTasks") && ($("#modTasks").textContent = `${doneCount}/${tasks.length} tasks done`);
+
+        setChip($("#chipLearn"), m.content === true);
+        setChip($("#chipQuiz"), m.quiz === true);
+        setChip($("#chipReflect"), m.reflection === true);
+
+        const isDone = (m.content === true && m.quiz === true && m.reflection === true);
+        if (isDone && !p.modules[MODULE_ID].confettiFired) {
+          p.modules[MODULE_ID].confettiFired = true;
+          DCSK.saveProgress(p);
+          DCSK.fireConfettiOnce(2000);
+        }
+      }
+
+      // ---------- Reset all progress ----------
+      $("#btnReset")?.addEventListener("click", () => {
+        const ok = confirm("Reset ALL module progress, quiz scores, and reflections on this device?");
+        if (!ok) return;
+        DCSK.resetProgress();
+        alert("Progress reset.");
+        window.location.reload();
+      });
+
+      // ---------- Scenario Engine ----------
+      const scenarios = [
+        {
+          title: "Scenario 1 of 3: “Your Account Will Be Locked” Email",
+          meter: "Step 1/3",
+          contentHTML: `
+            <div class="msg">
+              <div class="label">Inbox</div>
+              <div>
+                Subject: <strong>URGENT: Verify your school account now</strong><br />
+                Message: “We detected unusual activity. Click the link to verify within 10 minutes or your account will be locked.”<br />
+                Link: <em>school-security-verify.com</em>
+              </div>
+            </div>
+            <div class="msg">
+              <div class="label">Your goal</div>
+              <div>Protect your account and avoid phishing.</div>
+            </div>
+          `,
+          choices: [
+            {
+              text: "Do not click. Open the official school portal/app and check notifications or ask ICT staff.",
+              verdict: "good",
+              feedbackTitle: "Correct (verify safely)",
+              feedback: "Use trusted channels (official portal/app or known contact). Phishing often uses urgency and fake domains."
+            },
+            {
+              text: "Click quickly and log in to avoid getting locked out.",
+              verdict: "bad",
+              feedbackTitle: "High risk (phishing)",
+              feedback: "Scammers rely on urgency. A fake login page can steal your password and MFA codes."
+            },
+            {
+              text: "Forward it to friends to warn them.",
+              verdict: "warn",
+              feedbackTitle: "Good intention, but do it safely",
+              feedback: "Forwarding can spread the scam link. Instead, report it to a teacher/ICT staff and share a screenshot without clickable links."
+            }
+          ],
+          bestPractice: [
+            "Check the sender address + domain carefully.",
+            "Avoid clicking; go to the official site/app yourself.",
+            "Report suspicious messages to school ICT staff.",
+            "Never enter passwords from unknown links."
+          ]
+        },
+        {
+          title: "Scenario 2 of 3: “Free Robux / Game Skins” Link",
+          meter: "Step 2/3",
+          contentHTML: `
+            <div class="msg">
+              <div class="label">DM from a classmate</div>
+              <div>
+                “Yo I found a site that gives free skins. Just sign in with your game account.
+                It worked for me. Hurry before it ends!”
+              </div>
+            </div>
+            <div class="msg">
+              <div class="label">Your goal</div>
+              <div>Protect your gaming account and personal info.</div>
+            </div>
+          `,
+          choices: [
+            {
+              text: "Refuse. Explain it’s likely a scam, and suggest using only official stores/promotions.",
+              verdict: "good",
+              feedbackTitle: "Best choice (avoid + educate)",
+              feedback: "“Free reward” scams often steal accounts. Use official stores/promotions and enable MFA for gaming accounts too."
+            },
+            {
+              text: "Try it with a ‘less important’ password.",
+              verdict: "bad",
+              feedbackTitle: "Still dangerous",
+              feedback: "Any password you type can be stolen. If you reuse passwords, more accounts can be compromised."
+            },
+            {
+              text: "Click the link but do not sign in—just look around.",
+              verdict: "warn",
+              feedbackTitle: "Risk remains",
+              feedback: "Some links trigger downloads or tracking. Safer: do not click. If curious, search the official game site for real promotions."
+            }
+          ],
+          bestPractice: [
+            "Be suspicious of ‘free’ rewards requiring login.",
+            "Use unique passwords for games and email.",
+            "Turn on MFA where available.",
+            "Ask a trusted adult if unsure."
+          ]
+        },
+        {
+          title: "Scenario 3 of 3: “Friend” Asks for OTP Code",
+          meter: "Step 3/3",
+          contentHTML: `
+            <div class="msg">
+              <div class="label">Chat</div>
+              <div>
+                Your friend messages: “I’m locked out. I sent a code to your phone by mistake.
+                Can you send me the 6-digit OTP? Please, it’s urgent.”
+              </div>
+            </div>
+            <div class="msg">
+              <div class="label">Your goal</div>
+              <div>Stop account takeover and verify identity.</div>
+            </div>
+          `,
+          choices: [
+            {
+              text: "Do not share the code. Call/meet your friend to verify and tell them to reset via official methods.",
+              verdict: "good",
+              feedbackTitle: "Correct (never share OTP)",
+              feedback: "OTP/MFA codes are for you only. This is a common takeover trick. Verify identity via a different channel."
+            },
+            {
+              text: "Send the code because it’s your friend.",
+              verdict: "bad",
+              feedbackTitle: "Account takeover risk",
+              feedback: "If their account was hacked, you just gave the hacker access to your account."
+            },
+            {
+              text: "Ask them to send proof by texting from the same account again.",
+              verdict: "warn",
+              feedbackTitle: "Not enough",
+              feedback: "If the account is compromised, the scammer can respond. Use a different channel (call/in-person) to verify."
+            }
+          ],
+          bestPractice: [
+            "Never share OTP/MFA codes—ever.",
+            "Verify requests via a different channel.",
+            "If you suspect compromise: change passwords + enable MFA.",
+            "Report scams involving school accounts to staff."
+          ]
+        }
+      ];
+
+      let scIndex = 0;
+      let scAnswered = false;
+
+      function renderScenario(){
+        const sc = scenarios[scIndex];
+        $("#scTitle").textContent = sc.title;
+        $("#scMeter").textContent = sc.meter;
+
+        $("#scContent").innerHTML = `
+          ${sc.contentHTML}
+          <div class="callout" style="border-color: rgba(124,92,255,.35); background: rgba(124,92,255,.10);">
+            <strong>Best-practice checklist</strong>
+            <ul style="margin:8px 0 0 0;padding-left:18px;">
+              ${sc.bestPractice.map(x => `<li>${escapeText(x)}</li>`).join("")}
+            </ul>
+          </div>
+        `;
+
+        const choicesEl = $("#scChoices");
+        const feedbackEl = $("#scFeedback");
+        const nextRow = $("#scNextRow");
+        feedbackEl.innerHTML = "";
+        nextRow.hidden = true;
+        scAnswered = false;
+        choicesEl.innerHTML = "";
+
+        sc.choices.forEach((c) => {
+          const btn = document.createElement("button");
+          btn.className = "choice";
+          btn.type = "button";
+          btn.textContent = c.text;
+          btn.addEventListener("click", () => {
+            if (scAnswered) return;
+            scAnswered = true;
+            [...choicesEl.querySelectorAll("button")].forEach(b => b.disabled = true);
+
+            const cls = c.verdict === "good" ? "good" : (c.verdict === "warn" ? "warn" : "bad");
+            feedbackEl.innerHTML = `
+              <div class="feedback ${cls}">
+                <h4>${escapeText(c.feedbackTitle)}</h4>
+                <div>${escapeText(c.feedback)}</div>
+              </div>
+            `;
+            nextRow.hidden = false;
+            $("#btnNextScenario").textContent = (scIndex < scenarios.length - 1) ? "Next Scenario" : "Finish Scenarios";
+          });
+          choicesEl.appendChild(btn);
+        });
+      }
+
+      $("#btnRetryScenario")?.addEventListener("click", () => renderScenario());
+
+      $("#btnNextScenario")?.addEventListener("click", () => {
+        if (!scAnswered) return alert("Choose an option first to see feedback.");
+
+        if (scIndex < scenarios.length - 1) {
+          scIndex += 1;
+          renderScenario();
+          return;
+        }
+
+        DCSK.setTaskDone(MODULE_ID, "content", true);
+        updateSideProgress();
+        DCSK.fireConfettiOnce(1200);
+        alert("Scenarios complete! 'Learn' has been marked as done. Next: take the quiz and write your reflection.");
+        document.getElementById("quiz")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      $("#btnMarkLearnDone")?.addEventListener("click", () => {
+        DCSK.setTaskDone(MODULE_ID, "content", true);
+        updateSideProgress();
+        DCSK.fireConfettiOnce(1000);
+      });
+
+      // ---------- Quiz ----------
+      const quiz = {
+        items: [
+          {
+            id: "q1",
+            prompt: "Which is the safest way to check if a ‘verify your account’ email is real?",
+            sub: "Pick the best option.",
+            options: [
+              "Click the link and see where it goes.",
+              "Reply to the email asking if it is real.",
+              "Open the official website/app yourself (not via the link) and check, or ask ICT staff.",
+              "Forward it to your friends to decide."
+            ],
+            answerIndex: 2,
+            explain: "Using the official app/website directly avoids fake links. Asking ICT staff or a trusted adult is also safe."
+          },
+          {
+            id: "q2",
+            prompt: "Which is a common scam ‘red flag’?",
+            sub: "Pick the most accurate.",
+            options: [
+              "The message gives you time to think.",
+              "The message creates urgency or fear (e.g., ‘10 minutes left’).",
+              "The sender uses your real name.",
+              "The message comes during school hours."
+            ],
+            answerIndex: 1,
+            explain: "Urgency and fear are classic pressure tactics used in phishing and scams."
+          },
+          {
+            id: "q3",
+            prompt: "What should you do if someone asks for your OTP/MFA code?",
+            sub: "Pick the best response.",
+            options: [
+              "Share it only if you know the person.",
+              "Share it if they promise to delete it.",
+              "Never share it. Verify identity via another channel and use official recovery steps.",
+              "Post it in a private group chat to get help."
+            ],
+            answerIndex: 2,
+            explain: "OTP/MFA codes are for you only. Sharing them can allow account takeover."
+          },
+          {
+            id: "q4",
+            prompt: "Which password habit is BEST?",
+            sub: "Pick the strongest habit.",
+            options: [
+              "Reuse one strong password for everything.",
+              "Use short passwords that are easy to type quickly.",
+              "Use a unique long passphrase for each account and enable MFA.",
+              "Share passwords with close friends for emergencies."
+            ],
+            answerIndex: 2,
+            explain: "Unique long passphrases reduce damage if one account is compromised. MFA adds a strong second layer."
+          },
+          {
+            id: "q5",
+            prompt: "If you clicked a suspicious link and entered your password, what should you do next?",
+            sub: "Choose the best immediate action.",
+            options: [
+              "Do nothing and hope it is fine.",
+              "Change your password immediately and enable MFA; tell a trusted adult/ICT staff.",
+              "Delete your browser history.",
+              "Message the scammer to ask them to stop."
+            ],
+            answerIndex: 1,
+            explain: "Change passwords quickly, enable MFA, and get adult/ICT help to secure accounts and prevent further harm."
+          }
+        ]
+      };
+
+      function renderQuiz(){
+        const host = document.getElementById("quizQuestions");
+        host.innerHTML = "";
+        quiz.items.forEach((q, i) => {
+          const card = document.createElement("div");
+          card.className = "q-card";
+          card.innerHTML = `
+            <div class="q-top">
+              <div>
+                <div class="q-title">${i + 1}. ${escapeText(q.prompt)}</div>
+                <div class="q-sub">${escapeText(q.sub)}</div>
+              </div>
+              <div class="crumb">1 answer</div>
+            </div>
+            <div class="opts" role="radiogroup" aria-label="Question ${i + 1}">
+              ${q.options.map((opt, idx) => `
+                <label class="opt">
+                  <input type="radio" name="${escapeText(q.id)}" value="${idx}" />
+                  <span>${escapeText(opt)}</span>
+                </label>
+              `).join("")}
+            </div>
+            <div class="q-feedback" id="${escapeText(q.id)}_fb"></div>
+          `;
+          host.appendChild(card);
+        });
+      }
+
+      function getQuizSelections(){
+        const selections = {};
+        quiz.items.forEach(q => {
+          const checked = document.querySelector(`input[name="${CSS.escape(q.id)}"]:checked`);
+          selections[q.id] = checked ? Number(checked.value) : null;
+        });
+        return selections;
+      }
+
+      function lockQuiz(lock=true){
+        quiz.items.forEach(q => {
+          document.querySelectorAll(`input[name="${CSS.escape(q.id)}"]`).forEach(inp => inp.disabled = lock);
+        });
+      }
+
+      function showQuizFeedbackAndScore(){
+        const selections = getQuizSelections();
+        let score = 0;
+
+        quiz.items.forEach(q => {
+          const sel = selections[q.id];
+          const correct = (sel === q.answerIndex);
+          if (correct) score += 1;
+
+          const fb = document.getElementById(`${q.id}_fb`);
+          if (!fb) return;
+
+          fb.innerHTML = `
+            <div class="feedback ${correct ? "good" : "bad"}">
+              <h4>${correct ? "Correct" : "Not quite"}</h4>
+              <div><strong>Explanation:</strong> ${escapeText(q.explain)}</div>
+            </div>
+          `;
+        });
+
+        return { score, outOf: quiz.items.length };
+      }
+
+      document.getElementById("btnSubmitQuiz")?.addEventListener("click", () => {
+        const selections = getQuizSelections();
+        const missing = Object.values(selections).some(v => v === null);
+        if (missing) return alert("Please answer all quiz questions before submitting.");
+
+        const result = showQuizFeedbackAndScore();
+        lockQuiz(true);
+
+        document.getElementById("scorePill").textContent = `Score: ${result.score}/${result.outOf}`;
+
+        DCSK.setQuizScore(MODULE_ID, result.score, result.outOf);
+        document.getElementById("quizSavedHint").textContent = "Saved to your progress tracker";
+        updateSideProgress();
+
+        if (result.score === result.outOf) DCSK.fireConfettiOnce(1400);
+      });
+
+      document.getElementById("btnResetQuiz")?.addEventListener("click", () => {
+        const ok = confirm("Reset your quiz answers and feedback for this module?");
+        if (!ok) return;
+
+        renderQuiz();
+        lockQuiz(false);
+
+        const p = DCSK.loadProgress();
+        if (p.modules?.[MODULE_ID]) {
+          p.modules[MODULE_ID].quiz = false;
+          p.modules[MODULE_ID].quizScore = null;
+          p.modules[MODULE_ID].quizOutOf = null;
+          DCSK.saveProgress(p);
+        }
+
+        document.getElementById("scorePill").textContent = "Score: —";
+        document.getElementById("quizSavedHint").textContent = "Not submitted yet";
+        updateSideProgress();
+      });
+
+      // ---------- Reflection ----------
+      function reflectionFileName(){
+        const dt = new Date();
+        const y = dt.getFullYear();
+        const m = String(dt.getMonth()+1).padStart(2,"0");
+        const d = String(dt.getDate()).padStart(2,"0");
+        return `DCSK_Reflection_ScamsSafety_${y}${m}${d}.txt`;
+      }
+
+      function reflectionTemplate(text){
+        const p = DCSK.loadProgress();
+        const score = p.modules?.[MODULE_ID]?.quizScore;
+        const outOf = p.modules?.[MODULE_ID]?.quizOutOf;
+
+        return [
+          "Digital Citizenship Survival Kit — Reflection",
+          "Module: Online Scams & Safety",
+          "",
+          `Date: ${new Date().toLocaleString()}`,
+          `Quiz score (if completed): ${typeof score === "number" ? (score + "/" + outOf) : "—"}`,
+          "",
+          "Reflection:",
+          (text || "").trim() || "(No text)",
+          "",
+          "My personal safety rule:",
+          "Pause → Verify via official channel → Do not share passwords/OTP → Tell a trusted adult if unsure",
+          ""
+        ].join("\n");
+      }
+
+      document.getElementById("btnSaveReflection")?.addEventListener("click", () => {
+        const text = document.getElementById("reflectionText").value || "";
+        DCSK.setReflection(MODULE_ID, text);
+
+        const p = DCSK.loadProgress();
+        const t = p.modules?.[MODULE_ID]?.reflectionSavedAt;
+
+        document.getElementById("reflectionHint").textContent =
+          (text.trim().length > 0)
+            ? `Saved locally on this device at ${new Date(t).toLocaleString()}.`
+            : "Saved (empty). Add content to mark Reflect as done.";
+
+        updateSideProgress();
+        if (text.trim().length > 0) DCSK.fireConfettiOnce(900);
+      });
+
+      document.getElementById("btnDownloadReflection")?.addEventListener("click", () => {
+        const text = document.getElementById("reflectionText").value || "";
+        const blob = new Blob([reflectionTemplate(text)], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = reflectionFileName();
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      });
+
+      document.getElementById("btnClearReflection")?.addEventListener("click", () => {
+        const ok = confirm("Clear your reflection text for this module?");
+        if (!ok) return;
+        document.getElementById("reflectionText").value = "";
+        DCSK.setReflection(MODULE_ID, "");
+        document.getElementById("reflectionHint").textContent = "Cleared.";
+        updateSideProgress();
+      });
+
+      // ---------- Init ----------
+      function hydrateFromProgress(){
+        const p = DCSK.loadProgress();
+        const m = p.modules?.[MODULE_ID] || {};
+
+        if (typeof m.reflectionText === "string" && m.reflectionText.length > 0) {
+          document.getElementById("reflectionText").value = m.reflectionText;
+        }
+        if (m.reflectionSavedAt) {
+          document.getElementById("reflectionHint").textContent =
+            `Last saved at ${new Date(m.reflectionSavedAt).toLocaleString()}.`;
+        }
+
+        if (m.quiz === true && typeof m.quizScore === "number" && typeof m.quizOutOf === "number") {
+          document.getElementById("scorePill").textContent = `Score: ${m.quizScore}/${m.quizOutOf}`;
+          document.getElementById("quizSavedHint").textContent = "Saved to your progress tracker";
+        }
+      }
+
+      renderScenario();
+      renderQuiz();
+      hydrateFromProgress();
+      updateSideProgress();
+    });
+  </script>
+</body>
+</html>

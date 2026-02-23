@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fake News & Misinformation • Digital Citizenship Survival Kit</title>
+  <meta name="description" content="Misinformation module: spot fake news, verify sources, avoid sharing harm. Includes scenarios, quiz with feedback, reflection download, and progress tracking." />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <style>
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 16px;margin-top:14px}
+    .crumb{color:var(--muted);font-weight:800}
+    .layout{display:grid;grid-template-columns:1.1fr .9fr;gap:12px;margin-top:12px;align-items:start}
+    @media (max-width: 950px){.layout{grid-template-columns:1fr}}
+    .panel{padding:16px}
+    .meta-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+    .chip{display:inline-flex;gap:8px;align-items:center;font-weight:900;font-size:.86rem;padding:8px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.12)}
+    .chip .dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.25);box-shadow:0 0 0 6px rgba(255,255,255,.06)}
+    .chip.done .dot{background:rgba(53,226,154,.95);box-shadow:0 0 0 6px rgba(53,226,154,.12)}
+    .callout{border-radius:var(--radius2);border:1px solid rgba(255,204,102,.40);background:rgba(255,204,102,.10);padding:14px;margin-top:12px}
+    .callout strong{display:block;margin-bottom:6px}
+    .mini{color:var(--muted);font-weight:800;margin-top:6px;font-size:.95rem}
+
+    /* Scenario UI */
+    .scenario{margin-top:12px;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.10);border-radius:var(--radius2);overflow:hidden}
+    .scenario-head{padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    .scenario-head .title{font-weight:950}
+    .scenario-body{padding:14px}
+    .msg{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);border-radius:16px;padding:12px;margin:10px 0}
+    .msg .label{font-weight:950;margin-bottom:6px}
+    .choices{display:grid;gap:10px;margin-top:10px}
+    .choice{text-align:left;width:100%;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.12);color:var(--text);padding:12px;border-radius:16px;cursor:pointer;transition:transform .12s ease,border-color .12s ease;background .12s ease;font-weight:850}
+    .choice:hover{transform:translateY(-1px);border-color:rgba(255,255,255,.28)}
+    .choice:disabled{opacity:.65;cursor:not-allowed;transform:none}
+    .feedback{margin-top:12px;padding:12px;border-radius:var(--radius2);border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06)}
+    .feedback.good{border-color:rgba(53,226,154,.45);background:rgba(53,226,154,.10)}
+    .feedback.warn{border-color:rgba(255,204,102,.45);background:rgba(255,204,102,.10)}
+    .feedback.bad{border-color:rgba(255,77,109,.45);background:rgba(255,77,109,.10)}
+    .feedback h4{margin:0 0 6px 0}
+    .next-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+
+    /* Quiz */
+    .quiz{margin-top:12px;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.10);border-radius:var(--radius2);overflow:hidden}
+    .quiz-head{padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    .q-card{padding:14px;border-bottom:1px solid rgba(255,255,255,.10)}
+    .q-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
+    .q-title{font-weight:950;font-size:1.02rem}
+    .q-sub{color:var(--muted);font-weight:800;margin-top:6px}
+    .opts{display:grid;gap:10px;margin-top:10px}
+    .opt{display:flex;gap:10px;align-items:flex-start;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);padding:12px;border-radius:16px;cursor:pointer}
+    .opt input{margin-top:3px}
+    .q-feedback{margin-top:10px}
+    .scorebar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px}
+    .score-pill{font-weight:950;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.12);padding:8px 10px;border-radius:999px}
+
+    /* Reflection */
+    .reflection textarea{width:100%;min-height:180px;resize:vertical;border-radius:16px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.18);color:var(--text);padding:12px;font:inherit;line-height:1.5;outline:none}
+    .reflection textarea:focus{border-color:rgba(0,210,255,.55);box-shadow:0 0 0 4px rgba(0,210,255,.12)}
+    .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+    .smallnote{color:var(--muted);font-weight:800;margin-top:6px}
+
+    /* Sidebar */
+    .side-card{padding:16px}
+    .step-list{margin:0;padding-left:18px}
+    .step-list li{margin:10px 0}
+    .step-title{font-weight:950}
+    .step-body{color:var(--muted);margin-top:4px}
+    .mini-progress{margin-top:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);border-radius:var(--radius2);padding:12px}
+    .mini-progress .row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px}
+    .bar{height:10px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden;border:1px solid rgba(255,255,255,.12)}
+    .bar>div{height:100%;width:0%;background:linear-gradient(135deg,rgba(124,92,255,.95),rgba(0,210,255,.92));border-radius:999px;transition:width .25s ease}
+    .danger{border-color:rgba(255,77,109,.35);background:rgba(255,77,109,.10)}
+    .cool{border-color:rgba(0,210,255,.35);background:rgba(0,210,255,.10)}
+    .purple{border-color:rgba(124,92,255,.35);background:rgba(124,92,255,.10)}
+    .tag{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:6px 10px;border-radius:999px;
+      border:1px solid rgba(255,255,255,.18);
+      background:rgba(0,0,0,.12);
+      font-weight:900;font-size:.86rem
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bg">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+    <div class="grid"></div>
+  </div>
+
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">DCSK</div>
+      <div class="brand-text">
+        <h1>3) Fake News & Misinformation</h1>
+        <p class="subtitle">Verify • Think critically • Share responsibly</p>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <a class="btn btn-ghost" href="index.html">Home</a>
+      <button class="btn btn-danger" id="btnReset" type="button">Reset Progress</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="nav card">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <span class="crumb">Modules</span>
+        <span class="crumb">›</span>
+        <span class="crumb"><strong>Fake News & Misinformation</strong></span>
+
+        <div class="meta-row">
+          <span class="chip" id="chipLearn"><span class="dot" aria-hidden="true"></span>Learn</span>
+          <span class="chip" id="chipQuiz"><span class="dot" aria-hidden="true"></span>Quiz</span>
+          <span class="chip" id="chipReflect"><span class="dot" aria-hidden="true"></span>Reflect</span>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="btn btn-ghost" href="scams.html">Previous: Scams & Safety</a>
+        <a class="btn btn-ghost" href="reporting.html">Reporting Checklist</a>
+        <a class="btn btn-primary" href="etiquette.html">Next Module: Online Etiquette</a>
+      </div>
+    </section>
+
+    <section class="layout">
+      <article class="panel card">
+        <h2>What is Misinformation?</h2>
+        <p>
+          <span class="tag">Misinformation</span> is false or misleading information shared without meaning to cause harm.
+          <span class="tag">Disinformation</span> is false information shared on purpose to manipulate people.
+          Both can spread quickly through reposts, group chats, and algorithmic feeds.
+        </p>
+
+        <div class="callout purple">
+          <strong>Golden rule:</strong> If you are not sure it is true, do not share it.
+          <div class="mini">Pause → Check → Confirm → Share (only if accurate).</div>
+        </div>
+
+        <h2 style="margin-top:14px;">Interactive Scenario Lab</h2>
+        <p class="muted">
+          Choose what you would do next. Finish all scenarios to mark <strong>Learn</strong> as done.
+        </p>
+
+        <div class="scenario" id="scenarioBox" aria-live="polite">
+          <div class="scenario-head">
+            <div class="title" id="scTitle">Scenario</div>
+            <div class="crumb" id="scMeter">Step</div>
+          </div>
+          <div class="scenario-body">
+            <div id="scContent"></div>
+            <div class="choices" id="scChoices"></div>
+            <div id="scFeedback"></div>
+            <div class="next-row" id="scNextRow" hidden>
+              <button class="btn btn-primary" id="btnNextScenario" type="button">Next Scenario</button>
+              <button class="btn btn-ghost" id="btnRetryScenario" type="button">Try a Different Choice</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="next-row" style="margin-top:12px;">
+          <button class="btn btn-primary" id="btnMarkLearnDone" type="button">Mark Learning as Done</button>
+          <a class="btn btn-ghost" href="#quiz">Skip to Quiz</a>
+        </div>
+
+        <hr style="border:none;border-top:1px solid rgba(255,255,255,.14);margin:16px 0;">
+
+        <h2 id="quiz">Mini Quiz (with Feedback)</h2>
+        <p class="muted">
+          Answer all questions and submit to see your score and explanations. Your score is saved to your progress tracker.
+        </p>
+
+        <div class="quiz" id="quizBox">
+          <div class="quiz-head">
+            <div style="font-weight:950;">Misinformation Quiz</div>
+            <div class="crumb" id="quizSavedHint">Not submitted yet</div>
+          </div>
+
+          <div id="quizQuestions"></div>
+
+          <div class="scorebar">
+            <div class="score-pill" id="scorePill">Score: —</div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="btn btn-primary" id="btnSubmitQuiz" type="button">Submit Quiz</button>
+              <button class="btn btn-ghost" id="btnResetQuiz" type="button">Reset Quiz</button>
+            </div>
+          </div>
+        </div>
+
+        <hr style="border:none;border-top:1px solid rgba(255,255,255,.14);margin:16px 0;">
+
+        <h2 id="reflection">Reflection (Downloadable)</h2>
+        <p class="muted">
+          Write a short journal entry. When you save, your progress marks <strong>Reflect</strong> as done.
+          You can download a copy as evidence for your teacher.
+        </p>
+
+        <div class="reflection">
+          <div class="callout" style="border-color: rgba(124,92,255,.35); background: rgba(124,92,255,.10);">
+            <strong>Reflection prompts (choose 2–3):</strong>
+            <ul style="margin: 8px 0 0 0; padding-left: 18px;">
+              <li>What is one time you nearly shared something without checking? What stopped you?</li>
+              <li>What are 3 checks you will do before reposting?</li>
+              <li>How can misinformation harm a school community?</li>
+              <li>What would you say politely if a friend shares misinformation in a group chat?</li>
+            </ul>
+          </div>
+
+          <textarea id="reflectionText" placeholder="Type your reflection here..."></textarea>
+
+          <div class="toolbar">
+            <button class="btn btn-primary" id="btnSaveReflection" type="button">Save Reflection</button>
+            <button class="btn btn-ghost" id="btnDownloadReflection" type="button">Download (.txt)</button>
+            <button class="btn btn-danger" id="btnClearReflection" type="button">Clear</button>
+          </div>
+
+          <div class="smallnote" id="reflectionHint">Not saved yet.</div>
+        </div>
+
+        <div class="callout" style="margin-top:14px;border-color: rgba(53,226,154,.45); background: rgba(53,226,154,.10);">
+          <strong>Completion tip:</strong> When Learn + Quiz + Reflect are done, this module becomes <em>Complete</em> on the homepage progress tracker.
+        </div>
+      </article>
+
+      <aside class="panel card side-card">
+        <h2>Quick Progress</h2>
+        <p class="muted">This device only (no login). Use “Reset” if you are sharing a computer.</p>
+
+        <div class="mini-progress" aria-live="polite">
+          <div class="row">
+            <div style="font-weight:950;">This module</div>
+            <div class="crumb" id="modPercent">0%</div>
+          </div>
+          <div class="bar" aria-hidden="true"><div id="modBar"></div></div>
+          <div class="row">
+            <div class="crumb" id="modTasks">0/3 tasks done</div>
+            <a class="btn btn-ghost" href="index.html#modules">View all modules</a>
+          </div>
+        </div>
+
+        <h2 style="margin-top:14px;">Verification Toolkit (S.I.F.T.)</h2>
+        <div class="callout">
+          <strong>S.I.F.T.</strong>
+          <ol class="step-list">
+            <li>
+              <span class="step-title">S — Stop</span>
+              <div class="step-body">Pause before you share. Strong feelings can mean manipulation.</div>
+            </li>
+            <li>
+              <span class="step-title">I — Investigate the source</span>
+              <div class="step-body">Who posted it? Are they credible? What is their goal?</div>
+            </li>
+            <li>
+              <span class="step-title">F — Find better coverage</span>
+              <div class="step-body">Look for multiple reputable sources reporting the same claim.</div>
+            </li>
+            <li>
+              <span class="step-title">T — Trace to the original</span>
+              <div class="step-body">Find the earliest/official source (full quote, full video, original image).</div>
+            </li>
+          </ol>
+          <div class="mini">Tip: Screenshots can be edited. Try to locate the original post or official statement.</div>
+        </div>
+
+        <h2 style="margin-top:14px;">Common “Red Flags”</h2>
+        <div class="callout danger">
+          <strong>Be careful if you see:</strong>
+          <ul class="step-list">
+            <li><div class="step-title">Shocking headline</div><div class="step-body">“You won’t believe…” “Share before it’s deleted!”</div></li>
+            <li><div class="step-title">No source / no date</div><div class="step-body">Missing author, organisation, or timestamp.</div></li>
+            <li><div class="step-title">One screenshot as “proof”</div><div class="step-body">No link to original, no context.</div></li>
+            <li><div class="step-title">Too perfect confirmation</div><div class="step-body">Matches your beliefs exactly and asks you to “spread it.”</div></li>
+          </ul>
+        </div>
+
+        <h2 style="margin-top:14px;">Digital Leadership Move</h2>
+        <div class="callout cool">
+          <strong>Be a calm corrector:</strong>
+          <div class="mini">
+            “I’m not sure this is accurate. Do we have a reliable source? Let’s check before we share.”
+          </div>
+          <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;">
+            <a class="btn btn-ghost" href="leadership.html">How Leaders Build Culture</a>
+            <a class="btn btn-primary" href="reporting.html">When to Report</a>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <footer class="footer card">
+      <div class="footer-left">
+        <h3>Prepared By</h3>
+        <p>ONG U KWAN MATTHEW (Student ID: 202509010048) and Joseph Tseu Ket Hiung (Student ID: 202507010056)</p>
+        <p class="muted">
+          Under the guidance of DR. SYAZA HAZIRAH BINTI MOHD HASHIM<br />
+          Master in Education (January 2026) • MOED7053 - Educational in Leadership in Technology
+        </p>
+      </div>
+      <div class="footer-right">
+        <a class="btn btn-ghost" href="scams.html">Previous</a>
+        <a class="btn btn-primary" href="etiquette.html">Next: Online Etiquette</a>
+      </div>
+    </footer>
+  </main>
+
+  <script src="assets/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const MODULE_ID = "misinformation";
+
+      // ---------- Helpers ----------
+      const $ = (sel) => document.querySelector(sel);
+      const escapeText = (s) => (s || "").replace(/[&<>"']/g, (c) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+      }[c]));
+
+      function setChip(chipEl, done){ chipEl?.classList.toggle("done", !!done); }
+
+      function updateSideProgress(){
+        const p = DCSK.loadProgress();
+        const m = p.modules?.[MODULE_ID] || {};
+        const tasks = ["content","quiz","reflection"];
+        const doneCount = tasks.reduce((acc,t)=> acc + (m[t] === true ? 1 : 0), 0);
+        const percent = Math.round((doneCount / tasks.length) * 100);
+
+        $("#modBar") && ($("#modBar").style.width = percent + "%");
+        $("#modPercent") && ($("#modPercent").textContent = percent + "%");
+        $("#modTasks") && ($("#modTasks").textContent = `${doneCount}/${tasks.length} tasks done`);
+
+        setChip($("#chipLearn"), m.content === true);
+        setChip($("#chipQuiz"), m.quiz === true);
+        setChip($("#chipReflect"), m.reflection === true);
+
+        const isDone = (m.content === true && m.quiz === true && m.reflection === true);
+        if (isDone && !p.modules[MODULE_ID].confettiFired) {
+          p.modules[MODULE_ID].confettiFired = true;
+          DCSK.saveProgress(p);
+          DCSK.fireConfettiOnce(2000);
+        }
+      }
+
+      // ---------- Reset all progress ----------
+      $("#btnReset")?.addEventListener("click", () => {
+        const ok = confirm("Reset ALL module progress, quiz scores, and reflections on this device?");
+        if (!ok) return;
+        DCSK.resetProgress();
+        alert("Progress reset.");
+        window.location.reload();
+      });
+
+      // ---------- Scenario Engine ----------
+      const scenarios = [
+        {
+          title: "Scenario 1 of 3: Viral Screenshot in Class Chat",
+          meter: "Step 1/3",
+          contentHTML: `
+            <div class="msg">
+              <div class="label">Group chat</div>
+              <div>
+                Someone posts a screenshot: “School will close tomorrow due to a new rule. Share ASAP!”
+                There is no link, no date, and no official school logo—just text.
+              </div>
+            </div>
+            <div class="msg">
+              <div class="label">Your goal</div>
+              <div>Prevent rumours and verify information.</div>
+            </div>
+          `,
+          choices: [
+            { text: "Pause and ask for the original source (official announcement/link), then check the school portal/email.", verdict: "good",
+              feedbackTitle: "Correct (verify before sharing)",
+              feedback: "A screenshot without a source is unreliable. Check official channels and ask for original proof."
+            },
+            { text: "Share it to be safe—better to warn everyone quickly.", verdict: "bad",
+              feedbackTitle: "Spreads misinformation",
+              feedback: "Sharing “just in case” can create panic. Verify first, then share accurate info."
+            },
+            { text: "Reply with laughing emojis and ignore it.", verdict: "warn",
+              feedbackTitle: "Doesn’t stop the rumour",
+              feedback: "Ignoring may allow the rumour to spread. A calm message asking for a source helps the group."
+            }
+          ],
+          bestPractice: [
+            "Stop before sharing.",
+            "Ask: Who is the source? Where is the original?",
+            "Check official school channels.",
+            "Correct calmly with evidence."
+          ]
+        },
+        {
+          title: "Scenario 2 of 3: Edited Video Clip",
+          meter: "Step 2/3",
+          contentHTML: `
+            <div class="msg">
+              <div class="label">Social feed</div>
+              <div>
+                A short clip shows a public figure saying something outrageous. The caption says, “Proof they admitted it!”
+                Comments are angry, but the clip is only 6 seconds long.
+              </div>
+            </div>
+            <div class="msg">
+              <div class="label">Your goal</div>
+              <div>Check context and avoid being manipulated.</div>
+            </div>
+          `,
+          choices: [
+            { text: "Trace it: find the full video/interview from a reputable channel before forming an opinion.", verdict: "good",
+              feedbackTitle: "Best approach (context matters)",
+              feedback: "Short clips can be misleading. Look for the full source and better coverage."
+            },
+            { text: "Comment immediately: “This is terrible!”", verdict: "warn",
+              feedbackTitle: "Risky (reacting too fast)",
+              feedback: "Strong emotional reactions can be exploited. Verify first, then respond thoughtfully."
+            },
+            { text: "Share it because many people are already sharing it.", verdict: "bad",
+              feedbackTitle: "Popularity is not proof",
+              feedback: "Virality is not evidence. Misinformation spreads fast because it is emotional and simple."
+            }
+          ],
+          bestPractice: [
+            "Find better coverage from credible outlets.",
+            "Trace to the original full context.",
+            "Check date and location.",
+            "Be careful with emotionally charged content."
+          ]
+        },
+        {
+          title: "Scenario 3 of 3: “Science says…” Post With No Source",
+          meter: "Step 3/3",
+          contentHTML: `
+            <div class="msg">
+              <div class="label">Post</div>
+              <div>
+                An infographic says: “Science proves you only need 3 hours of sleep for good grades.”
+                No author, no institution, and no link to research.
+              </div>
+            </div>
+            <div class="msg">
+              <div class="label">Your goal</div>
+              <div>Evaluate claims and avoid health misinformation.</div>
+            </div>
+          `,
+          choices: [
+            { text: "Look for reliable sources (health orgs / peer-reviewed summaries), and avoid sharing without evidence.", verdict: "good",
+              feedbackTitle: "Correct (source check)",
+              feedback: "Health-related claims should be verified through credible organisations or quality research summaries."
+            },
+            { text: "Try it for a week and share your results as proof.", verdict: "warn",
+              feedbackTitle: "Not a reliable test",
+              feedback: "Personal experience is not strong evidence and can be harmful. Use reliable sources."
+            },
+            { text: "Share it because it sounds motivating.", verdict: "bad",
+              feedbackTitle: "Motivation is not accuracy",
+              feedback: "Sharing unverified health claims can lead to harm. Verify first."
+            }
+          ],
+          bestPractice: [
+            "Check author/institution and publication date.",
+            "Look for evidence and credible references.",
+            "Avoid sharing health advice without reliable support.",
+            "If unsure: don’t share."
+          ]
+        }
+      ];
+
+      let scIndex = 0;
+      let scAnswered = false;
+
+      function renderScenario(){
+        const sc = scenarios[scIndex];
+        $("#scTitle").textContent = sc.title;
+        $("#scMeter").textContent = sc.meter;
+
+        $("#scContent").innerHTML = `
+          ${sc.contentHTML}
+          <div class="callout" style="border-color: rgba(124,92,255,.35); background: rgba(124,92,255,.10);">
+            <strong>Best-practice checklist</strong>
+            <ul style="margin:8px 0 0 0;padding-left:18px;">
+              ${sc.bestPractice.map(x => `<li>${escapeText(x)}</li>`).join("")}
+            </ul>
+          </div>
+        `;
+
+        const choicesEl = $("#scChoices");
+        const feedbackEl = $("#scFeedback");
+        const nextRow = $("#scNextRow");
+        feedbackEl.innerHTML = "";
+        nextRow.hidden = true;
+        scAnswered = false;
+        choicesEl.innerHTML = "";
+
+        sc.choices.forEach((c) => {
+          const btn = document.createElement("button");
+          btn.className = "choice";
+          btn.type = "button";
+          btn.textContent = c.text;
+          btn.addEventListener("click", () => {
+            if (scAnswered) return;
+            scAnswered = true;
+            [...choicesEl.querySelectorAll("button")].forEach(b => b.disabled = true);
+
+            const cls = c.verdict === "good" ? "good" : (c.verdict === "warn" ? "warn" : "bad");
+            feedbackEl.innerHTML = `
+              <div class="feedback ${cls}">
+                <h4>${escapeText(c.feedbackTitle)}</h4>
+                <div>${escapeText(c.feedback)}</div>
+              </div>
+            `;
+            nextRow.hidden = false;
+            $("#btnNextScenario").textContent = (scIndex < scenarios.length - 1) ? "Next Scenario" : "Finish Scenarios";
+          });
+          choicesEl.appendChild(btn);
+        });
+      }
+
+      $("#btnRetryScenario")?.addEventListener("click", () => renderScenario());
+
+      $("#btnNextScenario")?.addEventListener("click", () => {
+        if (!scAnswered) return alert("Choose an option first to see feedback.");
+
+        if (scIndex < scenarios.length - 1) {
+          scIndex += 1;
+          renderScenario();
+          return;
+        }
+
+        DCSK.setTaskDone(MODULE_ID, "content", true);
+        updateSideProgress();
+        DCSK.fireConfettiOnce(1200);
+        alert("Scenarios complete! 'Learn' has been marked as done. Next: take the quiz and write your reflection.");
+        document.getElementById("quiz")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      $("#btnMarkLearnDone")?.addEventListener("click", () => {
+        DCSK.setTaskDone(MODULE_ID, "content", true);
+        updateSideProgress();
+        DCSK.fireConfettiOnce(1000);
+      });
+
+      // ---------- Quiz ----------
+      const quiz = {
+        items: [
+          {
+            id: "q1",
+            prompt: "Which is the BEST reason not to share a screenshot with no source?",
+            sub: "Pick the most accurate answer.",
+            options: [
+              "Screenshots always contain viruses.",
+              "Screenshots can be edited and may miss context; without an original source you cannot verify.",
+              "Screenshots are illegal to share.",
+              "Screenshots use too much data."
+            ],
+            answerIndex: 1,
+            explain: "Screenshots can be altered and often lack context. Always trace claims back to an original, credible source."
+          },
+          {
+            id: "q2",
+            prompt: "What does SIFT stand for?",
+            sub: "Pick the correct set of steps.",
+            options: [
+              "Share, Ignore, Follow, Tell",
+              "Stop, Investigate the source, Find better coverage, Trace to the original",
+              "Search, Insert, Fix, Trust",
+              "Stop, Insult, Fight, Tag"
+            ],
+            answerIndex: 1,
+            explain: "SIFT is a quick verification method: Stop, Investigate the source, Find better coverage, Trace to the original."
+          },
+          {
+            id: "q3",
+            prompt: "Which is the strongest way to verify a claim?",
+            sub: "Choose the best option.",
+            options: [
+              "Many people agree in the comments.",
+              "A friend says it is true.",
+              "Multiple reputable sources report it and you can trace it to the original evidence.",
+              "It matches what you already believe."
+            ],
+            answerIndex: 2,
+            explain: "Verification is stronger when reputable sources confirm it and the claim can be traced to original evidence."
+          },
+          {
+            id: "q4",
+            prompt: "Why do scammers and misinformation posters try to trigger strong emotions?",
+            sub: "Pick the best explanation.",
+            options: [
+              "It improves grammar.",
+              "It makes people pause and check carefully.",
+              "It increases impulsive sharing and reduces critical thinking.",
+              "It makes posts load faster."
+            ],
+            answerIndex: 2,
+            explain: "Strong emotions can push people to react quickly, which helps misinformation spread."
+          },
+          {
+            id: "q5",
+            prompt: "If a friend shares misinformation in a group chat, what is the BEST response?",
+            sub: "Choose a respectful digital leadership action.",
+            options: [
+              "Mock them so they feel embarrassed.",
+              "Calmly ask for a source and share a reliable correction if available.",
+              "Immediately remove them from the group.",
+              "Repost it with a warning emoji."
+            ],
+            answerIndex: 1,
+            explain: "Respectful corrections with evidence help the group learn and reduce harm without escalating conflict."
+          }
+        ]
+      };
+
+      function renderQuiz(){
+        const host = document.getElementById("quizQuestions");
+        host.innerHTML = "";
+        quiz.items.forEach((q, i) => {
+          const card = document.createElement("div");
+          card.className = "q-card";
+          card.innerHTML = `
+            <div class="q-top">
+              <div>
+                <div class="q-title">${i + 1}. ${escapeText(q.prompt)}</div>
+                <div class="q-sub">${escapeText(q.sub)}</div>
+              </div>
+              <div class="crumb">1 answer</div>
+            </div>
+            <div class="opts" role="radiogroup" aria-label="Question ${i + 1}">
+              ${q.options.map((opt, idx) => `
+                <label class="opt">
+                  <input type="radio" name="${escapeText(q.id)}" value="${idx}" />
+                  <span>${escapeText(opt)}</span>
+                </label>
+              `).join("")}
+            </div>
+            <div class="q-feedback" id="${escapeText(q.id)}_fb"></div>
+          `;
+          host.appendChild(card);
+        });
+      }
+
+      function getQuizSelections(){
+        const selections = {};
+        quiz.items.forEach(q => {
+          const checked = document.querySelector(\`input[name="\${CSS.escape(q.id)}"]:checked\`);
+          selections[q.id] = checked ? Number(checked.value) : null;
+        });
+        return selections;
+      }
+
+      function lockQuiz(lock=true){
+        quiz.items.forEach(q => {
+          document.querySelectorAll(\`input[name="\${CSS.escape(q.id)}"]\`).forEach(inp => inp.disabled = lock);
+        });
+      }
+
+      function showQuizFeedbackAndScore(){
+        const selections = getQuizSelections();
+        let score = 0;
+
+        quiz.items.forEach(q => {
+          const sel = selections[q.id];
+          const correct = (sel === q.answerIndex);
+          if (correct) score += 1;
+
+          const fb = document.getElementById(\`\${q.id}_fb\`);
+          if (!fb) return;
+
+          fb.innerHTML = `
+            <div class="feedback ${correct ? "good" : "bad"}">
+              <h4>${correct ? "Correct" : "Not quite"}</h4>
+              <div><strong>Explanation:</strong> ${escapeText(q.explain)}</div>
+            </div>
+          `;
+        });
+
+        return { score, outOf: quiz.items.length };
+      }
+
+      document.getElementById("btnSubmitQuiz")?.addEventListener("click", () => {
+        const selections = getQuizSelections();
+        const missing = Object.values(selections).some(v => v === null);
+        if (missing) return alert("Please answer all quiz questions before submitting.");
+
+        const result = showQuizFeedbackAndScore();
+        lockQuiz(true);
+
+        document.getElementById("scorePill").textContent = `Score: ${result.score}/${result.outOf}`;
+
+        DCSK.setQuizScore(MODULE_ID, result.score, result.outOf);
+        document.getElementById("quizSavedHint").textContent = "Saved to your progress tracker";
+        updateSideProgress();
+
+        if (result.score === result.outOf) DCSK.fireConfettiOnce(1400);
+      });
+
+      document.getElementById("btnResetQuiz")?.addEventListener("click", () => {
+        const ok = confirm("Reset your quiz answers and feedback for this module?");
+        if (!ok) return;
+
+        renderQuiz();
+        lockQuiz(false);
+
+        const p = DCSK.loadProgress();
+        if (p.modules?.[MODULE_ID]) {
+          p.modules[MODULE_ID].quiz = false;
+          p.modules[MODULE_ID].quizScore = null;
+          p.modules[MODULE_ID].quizOutOf = null;
+          DCSK.saveProgress(p);
+        }
+
+        document.getElementById("scorePill").textContent = "Score: —";
+        document.getElementById("quizSavedHint").textContent = "Not submitted yet";
+        updateSideProgress();
+      });
+
+      // ---------- Reflection ----------
+      function reflectionFileName(){
+        const dt = new Date();
+        const y = dt.getFullYear();
+        const m = String(dt.getMonth()+1).padStart(2,"0");
+        const d = String(dt.getDate()).padStart(2,"0");
+        return `DCSK_Reflection_Misinformation_${y}${m}${d}.txt`;
+      }
+
+      function reflectionTemplate(text){
+        const p = DCSK.loadProgress();
+        const score = p.modules?.[MODULE_ID]?.quizScore;
+        const outOf = p.modules?.[MODULE_ID]?.quizOutOf;
+
+        return [
+          "Digital Citizenship Survival Kit — Reflection",
+          "Module: Fake News & Misinformation",
+          "",
+          `Date: ${new Date().toLocaleString()}`,
+          `Quiz score (if completed): ${typeof score === "number" ? (score + "/" + outOf) : "—"}`,
+          "",
+          "Reflection:",
+          (text || "").trim() || "(No text)",
+          "",
+          "My verification routine:",
+          "Stop → Investigate source → Find better coverage → Trace to original",
+          ""
+        ].join("\n");
+      }
+
+      document.getElementById("btnSaveReflection")?.addEventListener("click", () => {
+        const text = document.getElementById("reflectionText").value || "";
+        DCSK.setReflection(MODULE_ID, text);
+
+        const p = DCSK.loadProgress();
+        const t = p.modules?.[MODULE_ID]?.reflectionSavedAt;
+
+        document.getElementById("reflectionHint").textContent =
+          (text.trim().length > 0)
+            ? `Saved locally on this device at ${new Date(t).toLocaleString()}.`
+            : "Saved (empty). Add content to mark Reflect as done.";
+
+        updateSideProgress();
+        if (text.trim().length > 0) DCSK.fireConfettiOnce(900);
+      });
+
+      document.getElementById("btnDownloadReflection")?.addEventListener("click", () => {
+        const text = document.getElementById("reflectionText").value || "";
+        const blob = new Blob([reflectionTemplate(text)], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = reflectionFileName();
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      });
+
+      document.getElementById("btnClearReflection")?.addEventListener("click", () => {
+        const ok = confirm("Clear your reflection text for this module?");
+        if (!ok) return;
+        document.getElementById("reflectionText").value = "";
+        DCSK.setReflection(MODULE_ID, "");
+        document.getElementById("reflectionHint").textContent = "Cleared.";
+        updateSideProgress();
+      });
+
+      // ---------- Init ----------
+      function hydrateFromProgress(){
+        const p = DCSK.loadProgress();
+        const m = p.modules?.[MODULE_ID] || {};
+
+        if (typeof m.reflectionText === "string" && m.reflectionText.length > 0) {
+          document.getElementById("reflectionText").value = m.reflectionText;
+        }
+        if (m.reflectionSavedAt) {
+          document.getElementById("reflectionHint").textContent =
+            `Last saved at ${new Date(m.reflectionSavedAt).toLocaleString()}.`;
+        }
+
+        if (m.quiz === true && typeof m.quizScore === "number" && typeof m.quizOutOf === "number") {
+          document.getElementById("scorePill").textContent = `Score: ${m.quizScore}/${m.quizOutOf}`;
+          document.getElementById("quizSavedHint").textContent = "Saved to your progress tracker";
+        }
+      }
+
+      renderScenario();
+      renderQuiz();
+      hydrateFromProgress();
+      updateSideProgress();
+    });
+  </script>
+</body>
+</html>
